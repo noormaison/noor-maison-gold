@@ -619,6 +619,21 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: '', prices: {} };
   .ord-sheet .ord-f input,.ord-sheet .ord-f textarea,.ord-sheet .qty button,.ord-sheet .ord-del{backdrop-filter:none;-webkit-backdrop-filter:none}
   body.ord-open .mq-track,body.ord-open .gp-track{animation-play-state:paused}
 </style>
+
+<style>
+  /* ===== Product page: white backdrop, photos cover (2026-12-04) ===== */
+  body{background:#fff}
+  .gal-slide{background:#fff}
+  .gal-slide img,.gal-slide video{object-fit:cover;object-position:50% 40%}
+</style>
+
+<style>
+  /* ===== Desktop gallery fill (2026-12-04) ===== */
+  @media (min-width:1024px){
+    .gal-slide{aspect-ratio:4/5}
+    .pd-galcol{position:sticky;top:14px;align-self:start}
+  }
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
