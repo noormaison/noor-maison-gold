@@ -661,6 +661,33 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
   .acct-choice{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px}
   .acct-ghost{background:#fff;border:1px solid rgba(58,42,18,.35);color:#3a2a12;box-shadow:none}
 </style>
+
+<style>
+  /* Menu drawer (2026-12-04): the account sheet becomes a soft cream
+     right-side drawer — pill rows, big corners, gentle shadows. */
+  #setSheet .panel{left:auto;right:10px;top:10px;bottom:10px;width:min(84vw,332px);max-height:none;margin:0;border-radius:26px;background:linear-gradient(165deg,#FCF8F0 0%,#F5EDDC 100%);box-shadow:-24px 0 60px rgba(43,32,16,.28),0 18px 40px rgba(43,32,16,.18);transform:translateX(calc(100% + 24px));transition:transform .55s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:18px 18px 16px;overflow:hidden}
+  #setSheet.open .panel{transform:none}
+  #setSheet .grab{display:none}
+  #setSheet #acctBody{flex:1 1 auto;overflow-y:auto;min-height:0}
+  .drw-head{display:flex;align-items:center;gap:11px;padding:2px 2px 14px;border-bottom:1px solid rgba(58,42,18,.1);margin-bottom:14px}
+  .drw-logo{width:42px;height:42px;border-radius:13px;overflow:hidden;flex:none;box-shadow:0 6px 14px rgba(88,62,20,.18)}
+  .drw-logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .drw-brand{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:#3a2a12;line-height:1.05;flex:1}
+  .drw-brand small{display:block;font-family:inherit;font-size:12.5px;font-weight:500;color:rgba(58,42,18,.55);letter-spacing:.04em}
+  .drw-x{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 4px 10px rgba(88,62,20,.12);color:#3a2a12;font-size:20px;line-height:1;cursor:pointer}
+  .drw-nav{margin-top:16px}
+  .drw-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(58,42,18,.5);margin:0 2px 4px}
+  .drw-nav a{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;margin-top:8px;border-radius:999px;background:rgba(255,255,255,.68);box-shadow:0 6px 16px rgba(88,62,20,.08);color:#3a2a12;font-weight:600;font-size:15px;text-decoration:none}
+  .drw-nav a:active{transform:scale(.985)}
+  .drw-chev{color:rgba(58,42,18,.45);font-size:18px;line-height:1}
+  .drw-foot{margin-top:16px}
+  .drw-talk{display:block;text-align:center;padding:14px 16px;border-radius:999px;background:#3a2a12;color:#FBF7EE;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 10px 22px rgba(58,42,18,.25)}
+  .drw-fine{text-align:center;font-size:12px;color:rgba(58,42,18,.5);margin:10px 0 0}
+  #setSheet .acct-perks{display:none}
+  #setSheet .acct-hero{margin-bottom:2px}
+  #menuBtn{position:relative}
+  #menuBtn.signed::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#B98A2F;box-shadow:0 0 0 2px #FBF7EE}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -691,7 +718,7 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
     <span class="tb-sp"></span>
     <a class="tb-btn" href="explore" aria-label="Browse the catalogue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg></a>
     <button type="button" class="tb-btn" id="cartBtn" aria-label="Your orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.6 10V6.8a3.4 3.4 0 0 1 6.8 0V10"/></svg></button>
-    <button type="button" class="tb-btn nb-acct" id="acctBtn" aria-label="Your account" title="Your account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5.2 19.4c1.1-3.1 3.7-4.7 6.8-4.7s5.7 1.6 6.8 4.7"/></svg></button>
+    <button type="button" class="tb-btn nb-acct" id="menuBtn" aria-label="Open menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     <!-- Nav-links row (added 2026-11-27): the same centre links as the
          other pages, with the GooeyNav ball (.goo, decorative only).
          Explore is the active page for every product page. -->
@@ -858,11 +885,27 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
 
 <!-- Account sheet (added 2026-12-04): the product page never had one,
      so the account had no home here — the NM_AUTH script fills #acctBody. -->
-<div class="set-sheet" id="setSheet" role="dialog" aria-modal="true" aria-label="Your account">
+<div class="set-sheet" id="setSheet" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="scrim" data-close></div>
   <div class="panel">
     <div class="grab" aria-hidden="true"></div>
+    <div class="drw-head">
+      <span class="drw-logo"><img src="assets/logo-mark-sm.webp" alt=""></span>
+      <span class="drw-brand">Noor Maison<small>by Saba</small></span>
+      <button type="button" class="drw-x" data-drw-close aria-label="Close menu">&times;</button>
+    </div>
     <div id="acctBody"><p class="acct-note">Checking your sign-in&hellip;</p></div>
+    <nav class="drw-nav" aria-label="Menu">
+      <p class="drw-label">Browse</p>
+      <a href="./">Home<span class="drw-chev">&rsaquo;</span></a>
+      <a href="./#collection">The Collection<span class="drw-chev">&rsaquo;</span></a>
+      <a href="explore">Explore<span class="drw-chev">&rsaquo;</span></a>
+      <a href="nails">Nails<span class="drw-chev">&rsaquo;</span></a>
+    </nav>
+    <div class="drw-foot">
+      <a class="drw-talk" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a>
+      <p class="drw-fine">Anti-tarnish &middot; Korean imported &middot; Hyderabad</p>
+    </div>
   </div>
 </div>
 <div class="set-sheet ord-sheet" id="ordSheet" role="dialog" aria-modal="true" aria-label="Order">
@@ -2408,25 +2451,26 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 
 <script>
-/* Profile button (2026-12-04): opens the account sheet from the top bar
-   on every screen size; shows the signed-in buyer's photo when there is one. */
+/* Menu drawer (2026-12-04): the hamburger opens the right-side drawer;
+   the account block lives inside it. A gold dot marks a signed-in buyer. */
 (function(){
-  var btn = document.getElementById('acctBtn'); if(!btn) return;
-  var sheet = document.getElementById('setSheet');
-  btn.addEventListener('click', function(){ if(sheet) sheet.classList.add('open'); });
-  if(sheet){ var sc = sheet.querySelector('[data-close]'); if(sc) sc.addEventListener('click', function(){ sheet.classList.remove('open'); }); }
+  var btn = document.getElementById('menuBtn'); if(!btn) return;
+  var sheet = document.getElementById('setSheet'); if(!sheet) return;
+  var panel = sheet.querySelector('.panel');
+  function open(){ sheet.classList.add('open'); }
+  function close(){ sheet.classList.remove('open'); if(panel){ panel.style.transform = ''; } }
+  btn.addEventListener('click', open);
+  sheet.querySelectorAll('[data-close], [data-drw-close]').forEach(function(el){ el.addEventListener('click', close); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  var sx = 0, dx = 0, drag = false;
+  panel.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; dx = 0; drag = true; panel.style.transition = 'none'; }, {passive:true});
+  panel.addEventListener('touchmove', function(e){ if(!drag) return; dx = e.touches[0].clientX - sx; if(dx > 0) panel.style.transform = 'translateX(' + dx + 'px)'; }, {passive:true});
+  panel.addEventListener('touchend', function(){ if(!drag) return; drag = false; panel.style.transition = ''; if(dx > 90){ close(); } else { panel.style.transform = ''; } });
   var tries = 0;
   (function paint(){
     tries++;
     var u = (window.NM_AUTH && window.NM_AUTH.user()) || null;
-    if(u){
-      var md = u.user_metadata || {};
-      var pic = md.avatar_url || md.picture;
-      if(pic) btn.innerHTML = '<img src="' + pic + '" alt="">';
-      var nm = md.full_name || md.name;
-      if(nm) btn.setAttribute('aria-label', 'Your account — ' + nm);
-      return;
-    }
+    if(u){ btn.classList.add('signed'); return; }
     if(tries < 24) setTimeout(paint, 250);
   })();
 })();
