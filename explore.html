@@ -407,7 +407,7 @@
    While upiId is empty (today) nothing changes for customers: Saba
    confirms first, payment by UPI after. The same block sits in
    index / explore / product — fill all three identically. */
-window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: '', prices: {} };
+window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML78', prices: {} };
 </script>
 <script>
   /* DELIVERY ZONES (2026-12-04): distance-based delivery charge by PIN
@@ -1116,7 +1116,7 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: '', prices: {} };
   /* payment readiness: price() stays 0 until Saba's price list is
      filled into NM_PAY, and every payment surface stays hidden
      while it is 0 / upiId is empty — see the config above */
-  var PAY = window.NM_PAY || { upiId: '', upiName: '', razorpayKeyId: '', prices: {} };
+  var PAY = window.NM_PAY || { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML78', prices: {} };
   /* Razorpay (2026-12-04): Checkout opens only when a Key ID is
      filled in NM_PAY AND the edge functions hold the secret. The
      Key Secret never ships in page code — verification happens in
