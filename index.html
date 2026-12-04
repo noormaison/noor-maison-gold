@@ -1188,6 +1188,11 @@ h1.tagline{font-weight:400}
 <style>
   /* Menu drawer (2026-12-04): the account sheet becomes a soft cream
      right-side drawer — pill rows, big corners, gentle shadows. */
+  #setSheet{display:block;position:fixed;inset:0;z-index:120;pointer-events:none}
+  #setSheet.open{pointer-events:auto}
+  #setSheet .scrim{position:absolute;inset:0;background:rgba(12,10,7,.45);opacity:0;transition:opacity .32s ease}
+  #setSheet.open .scrim{opacity:1}
+  #setSheet .panel{position:absolute}
   #setSheet .panel{left:auto;right:10px;top:10px;bottom:10px;width:min(84vw,332px);max-height:none;margin:0;border-radius:26px;background:linear-gradient(165deg,#FCF8F0 0%,#F5EDDC 100%);box-shadow:-24px 0 60px rgba(43,32,16,.28),0 18px 40px rgba(43,32,16,.18);transform:translateX(calc(100% + 24px));transition:transform .55s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:18px 18px 16px;overflow:hidden}
   #setSheet.open .panel{transform:none}
   #setSheet .grab{display:none}
