@@ -1177,10 +1177,9 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
   }
 
   /* gallery: catalogue photo first, then Saba's originals, then videos.
-     addSlide(node, tag): the optional tag pill-labels Saba's own
-     photos/videos inside the gallery (see .gal-tag) so customers can
-     tell the real piece from the styled catalogue photo at a glance —
-     user order 2026-11-27, after "looks different" complaints. */
+     The originals carry NO label pill — removed on the user's order
+     2026-12-04 (the .gal-tag CSS below is now unused, kept for the
+     record). addSlide(node, tag) still accepts an optional tag. */
   var track = document.getElementById('galTrack'), dots = document.getElementById('galDots');
   var thumbs = document.getElementById('galThumbs');
   /* one thumbnail per slide (desktop strip): videos get the catalogue
@@ -1226,12 +1225,12 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
   data.org.forEach(function(src){
     var im = document.createElement('img');
     im.src = src; im.alt = name + ' \u2014 Saba\u2019s original photo'; im.loading = 'lazy'; im.decoding = 'async';
-    addSlide(im, 'Saba\u2019s original photo');
+    addSlide(im);
   });
   data.vids.forEach(function(src){
     var v = document.createElement('video');
     v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.poster = catImg; v.src = src;
-    addSlide(v, 'Saba\u2019s own video');
+    addSlide(v);
   });
   if(dots.children.length < 2) dots.hidden = true;
   if(thumbs.children.length < 2) thumbs.remove();
