@@ -1657,7 +1657,8 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
     var row = document.getElementById('ordTotalRow'); if(!row) return;
     var p = price();
     if(p){ row.hidden = false; var sub = p * qty, del = delCharge(sub);
-      document.getElementById('ordTotal').textContent = inr(p) + ' \u00D7 ' + qty + (pinZone ? (del > 0 ? ' + ' + inr(del) + ' delivery' : ' + FREE delivery') : '') + ' = ' + inr(sub + del); }
+      var seg = inr(p) + (qty > 1 ? ' \u00D7 ' + qty : '') + (pinZone && del > 0 ? ' + ' + inr(del) + ' delivery' : '');
+      document.getElementById('ordTotal').textContent = seg + ((qty > 1 || (pinZone && del > 0)) ? ' = ' + inr(sub + del) : '') + (pinZone && del === 0 ? ' \u00B7 FREE delivery' : ''); }
     else row.hidden = true;
     showDelInfo();
   }
