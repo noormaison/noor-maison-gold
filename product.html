@@ -655,6 +655,12 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: '', prices: {} };
   .nb-acct{padding:0;overflow:hidden}
   .nb-acct img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 </style>
+
+<style>
+  /* Profile choices: sign in / create account lead to the login page (2026-12-04) */
+  .acct-choice{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px}
+  .acct-ghost{background:#fff;border:1px solid rgba(58,42,18,.35);color:#3a2a12;box-shadow:none}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -2164,10 +2170,11 @@ document.addEventListener('DOMContentLoaded', function(){
     if (!box) return;
     if (!USER) {
       if (!DONE && sess()) { box.innerHTML = '<p class="acct-note">Checking your sign-in&hellip;</p>'; return; }
-      box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>'
+      box.innerHTML = '<a class="acct-gbtn acct-choice" href="login?mode=signin&next=' + encodeURIComponent((location.pathname.split('/').pop() || './') + location.search) + '">Sign in</a>'
+        + '<a class="acct-gbtn acct-choice acct-ghost" href="login?mode=signup&next=' + encodeURIComponent((location.pathname.split('/').pop() || './') + location.search) + '">Create account</a>'
         + '<p class="acct-note">Sign in to order faster &mdash; your details and your orders stay in one place.</p>'
         + '<p class="acct-note acct-dim">You will be asked to sign in when you order &mdash; so Saba knows who each order is from.</p>';
-      document.getElementById('acctGoogle').addEventListener('click', signIn);
+      var agEl = document.getElementById('acctGoogle'); if (agEl) agEl.addEventListener('click', signIn);
       return;
     }
     var md = USER.user_metadata || {};

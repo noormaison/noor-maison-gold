@@ -1178,6 +1178,12 @@ h1.tagline{font-weight:400}
   .nb-acct{padding:0;overflow:hidden}
   .nb-acct img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 </style>
+
+<style>
+  /* Profile choices: sign in / create account lead to the login page (2026-12-04) */
+  .acct-choice{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px}
+  .acct-ghost{background:#fff;border:1px solid rgba(58,42,18,.35);color:#3a2a12;box-shadow:none}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -3214,9 +3220,10 @@ h1.tagline{font-weight:400}
         + '<li><span class="acct-ic">' + IC_BOLT + '</span><span class="acct-pt"><strong>Faster ordering</strong><small>Your phone and address stay saved</small></span></li>'
         + '<li><span class="acct-ic">' + IC_BAG + '</span><span class="acct-pt"><strong>All your orders in one place</strong><small>Every order on this phone, kept together</small></span></li>'
         + '<li><span class="acct-ic">' + IC_SPARK + '</span><span class="acct-pt"><strong>First word on new pieces</strong><small>Be signed in and ready when new pieces land</small></span></li></ul>'
-        + '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>'
-        + '<p class="acct-guestline">You will be asked to sign in when you order &mdash; so Saba knows who each order is from.</p>';
-      document.getElementById('acctGoogle').addEventListener('click', signIn);
+        + '<a class="acct-gbtn acct-choice" href="login?mode=signin&next=' + encodeURIComponent((location.pathname.split('/').pop() || './') + location.search) + '">Sign in</a>'
+        + '<a class="acct-gbtn acct-choice acct-ghost" href="login?mode=signup&next=' + encodeURIComponent((location.pathname.split('/').pop() || './') + location.search) + '">Create account</a>'
+        + '<p class="acct-guestline">One tap with Google, or your email &mdash; on the next screen.</p>';
+      var agEl = document.getElementById('acctGoogle'); if (agEl) agEl.addEventListener('click', signIn);
       return;
     }
     var md = USER.user_metadata || {};
