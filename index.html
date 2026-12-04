@@ -1013,7 +1013,7 @@
    While upiId is empty (today) nothing changes for customers: Saba
    confirms first, payment by UPI after. The same block sits in
    index / explore / product — fill all three identically. */
-window.NM_PAY = { upiId: '', upiName: '', prices: {} };
+window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: '', prices: {} };
 </script>
 <script>
   /* DELIVERY ZONES (2026-12-04): distance-based delivery charge by PIN
@@ -2022,7 +2022,11 @@ h1.tagline{font-weight:400}
           <a class="ord-place ord-pay" id="ordPayBtn" href="#">Pay with UPI</a>
           <p class="ord-fine" id="ordPayNote"></p>
         </div>
-        <p class="ord-fine">Saba will confirm your order, then you pay by UPI. Your order is saved under Cart &rarr; Your Orders.</p>
+        <div id="rzpPay" hidden>
+              <button type="button" class="ord-place" id="rzpPayBtn">Pay with Razorpay</button>
+              <p class="ord-fine" id="rzpNote"></p>
+            </div>
+        <p class="ord-fine">Saba will confirm your order herself. Your order is saved under Cart &rarr; Your Orders.</p>
         <a class="ord-place ord-ig" id="ordIgBtn" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Send this order to Saba on Instagram</a>
         <p class="ord-ig-note">Tap the button above — your order details are copied for you. Just paste them in the Instagram chat and press send.</p>
         <button type="button" class="ord-place" id="ordDoneBtn">Done</button>
@@ -2366,7 +2370,21 @@ h1.tagline{font-weight:400}
   /* payment readiness: price() stays 0 until Saba's price list is
      filled into NM_PAY, and every payment surface stays hidden
      while it is 0 / upiId is empty — see the config above */
-  var PAY = window.NM_PAY || { upiId: '', upiName: '', prices: {} };
+  var PAY = window.NM_PAY || { upiId: '', upiName: '', razorpayKeyId: '', prices: {} };
+  /* Razorpay (2026-12-04): Checkout opens only when a Key ID is
+     filled in NM_PAY AND the edge functions hold the secret. The
+     Key Secret never ships in page code — verification happens in
+     the razorpay-verify edge function. */
+  var FNBASE = 'https://iysracetedbkjfpsizah.supabase.co/functions/v1';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4';
+  function loadRzp(cb) {
+    if (window.Razorpay) return cb();
+    var sc = document.createElement('script');
+    sc.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    sc.onload = cb;
+    document.head.appendChild(sc);
+  }
+
   function price(){ var v = (cur && PAY.prices && PAY.prices[cur.id]); if(v == null) return 0; return (typeof v === 'object') ? (v.price || 0) : v; } /* NM_PAY.prices holds {price, mrp} objects since the 2026-12-04 live layer — unwrap */
   function inr(n){ return '\u20B9' + n.toLocaleString('en-IN'); }
   /* ---------- Delivery zones (2026-12-04) ----------
@@ -2520,6 +2538,36 @@ h1.tagline{font-weight:400}
       document.getElementById('ordPayNote').textContent = 'Opens your UPI app (GPay, PhonePe, Paytm) with ' + (amt ? 'the amount and ' : '') + 'your Order ID filled in. On a computer, pay to UPI ID ' + PAY.upiId + ' and write your Order ID in the note. Saba checks the payment before she sends your order.';
       payBox.hidden = false;
     } else { payBox.hidden = true; }
+    var rzpBox = document.getElementById('rzpPay');
+    if (PAY.razorpayKeyId && amt) {
+      rzpBox.hidden = false;
+      var rzpBtn = document.getElementById('rzpPayBtn');
+      var rzpNote = document.getElementById('rzpNote');
+      rzpBtn.textContent = 'Pay ' + inr(amt) + ' with Razorpay';
+      rzpBtn.onclick = function () {
+        rzpBtn.disabled = true; rzpNote.textContent = 'Opening secure payment\u2026';
+        fetch(FNBASE + '/razorpay-create-order', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON }, body: JSON.stringify({ amount: amt, receipt: oid }) })
+          .then(function (r) { return r.json(); })
+          .then(function (o) {
+            if (!o.id) throw new Error('no order');
+            loadRzp(function () {
+              var rzp = new Razorpay({ key: PAY.razorpayKeyId, order_id: o.id, amount: o.amount, currency: 'INR', name: 'Noor Maison by Saba', description: oid, prefill: { name: name, contact: phone }, theme: { color: '#7c5a1e' },
+                handler: function (resp) {
+                  rzpNote.textContent = 'Confirming your payment\u2026';
+                  fetch(FNBASE + '/razorpay-verify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON }, body: JSON.stringify({ razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature, receipt: oid }) })
+                    .then(function (r) { return r.json(); })
+                    .then(function (v) {
+                      if (v.paid) { rzpBtn.hidden = true; rzpNote.textContent = 'Payment received \u2014 thank you! Saba will confirm and dispatch your order.'; }
+                      else { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not be verified yet \u2014 Saba will confirm with you.'; }
+                    }).catch(function () { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not be verified yet \u2014 Saba will confirm with you.'; });
+                },
+                modal: { ondismiss: function () { rzpBtn.disabled = false; rzpNote.textContent = ''; } } });
+              rzp.open();
+            });
+          })
+          .catch(function () { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not start \u2014 please try again, or Saba will confirm with you.'; });
+      };
+    } else { rzpBox.hidden = true; }
     document.getElementById('ordDone').hidden = false;
   });
   /* Order -> Instagram: copy the order text, then the button/link
