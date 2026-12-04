@@ -366,6 +366,12 @@
   .login-right{padding:0;align-items:stretch;justify-content:stretch}
   .login-visual-frame{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 </style>
+
+<style>
+  /* Payment state on Studio order cards (2026-12-04, Razorpay test proof) */
+  .ord-paid{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#1F7B4B;color:#fff;font-size:12.5px;font-weight:600}
+  .ord-unpaid{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;border:1px solid rgba(20,83,45,.35);color:#5c665e;font-size:12.5px;font-weight:500}
+</style>
 </head>
 <body>
 
@@ -1068,6 +1074,7 @@ function renderOrders(){
       + '<div class="ord-prod"><span class="ord-thumb"><span class="ord-mono">NM</span>' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy" onload="this.classList.add(\'in\')" onerror="this.remove()">' : '') + '</span><p class="ord-pname">' + esc(unesc(o.product_name)) + ' × ' + esc(o.qty) + '</p></div>'
       + '<div>' + esc(unesc(o.name)) + ' · <a class="tel" href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a></div>'
       + (o.buyer_email ? '<div><span class="ord-buyer">Signed-in buyer: ' + esc(o.buyer_name || 'Customer') + ' · ' + esc(o.buyer_email) + '</span></div>' : (o.user_id ? '<div><span class="ord-buyer">Signed-in buyer</span></div>' : ''))
+      + (o.payment_status === 'paid' ? '<div><span class="ord-paid">Paid online — Razorpay</span></div>' : '<div><span class="ord-unpaid">Not paid online</span></div>')
       + '<div style="color:var(--muted); font-size:14.5px; margin:4px 0 10px">' + esc(unesc(o.address)) + '</div>'
       + '<label style="font-weight:500; font-size:14px">Order step: </label>'
       + '<select class="status-sel" data-status="' + esc(o.id) + '">' + opts + '</select>'
