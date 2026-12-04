@@ -644,6 +644,23 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
   #menuBtn{position:relative}
   #menuBtn.signed::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#B98A2F;box-shadow:0 0 0 2px #FBF7EE}
 </style>
+
+<style>
+  /* ===== Sidebar redesign (2026-12-05): one Google action, slim account
+     strip, BROWSE leads, current-page state, row icons. */
+  #setSheet #acctBody{flex:0 1 auto;padding-top:16px}
+  .acct-one{font-size:12.5px;line-height:1.55;color:rgba(58,42,18,.62);text-align:center;margin:11px 4px 2px}
+  .acct-gbtn svg{flex:none}
+  .acct-actions{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .acct-orders-btn{flex:1;height:46px;border-radius:999px;border:1px solid rgba(124,90,30,.32);background:rgba(255,255,255,.78);font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;color:#33270F;cursor:pointer;box-shadow:0 3px 10px rgba(124,90,30,.07)}
+  .drw-nav a{justify-content:flex-start}
+  .drw-nav a .drw-chev{margin-left:auto}
+  .drw-ic{display:flex;flex:none;margin-right:11px;color:#8A6D3B}
+  .drw-ic svg{width:21px;height:21px}
+  .drw-nav a.on{background:linear-gradient(165deg,rgba(201,162,39,.24),rgba(201,162,39,.12));font-weight:700;color:#2B2010;box-shadow:0 6px 16px rgba(88,62,20,.12),inset 0 0 0 1px rgba(176,141,69,.4)}
+  .drw-nav a.on .drw-ic{color:#7C5A1E}
+  .acct-actions .acct-out{display:block;margin:0;padding:10px 14px;width:auto;min-height:44px;border:none;background:none;color:rgba(58,42,18,.62);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -864,10 +881,10 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
     <div id="acctBody"><p class="acct-note">Checking your sign-in&hellip;</p></div>
     <nav class="drw-nav" aria-label="Menu">
       <p class="drw-label">Browse</p>
-      <a href="./">Home<span class="drw-chev">&rsaquo;</span></a>
-      <a href="./#collection">The Collection<span class="drw-chev">&rsaquo;</span></a>
-      <a href="explore">Explore<span class="drw-chev">&rsaquo;</span></a>
-      <a href="nails">Nails<span class="drw-chev">&rsaquo;</span></a>
+      <a data-page="home" href="./"><span class="drw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 11.4 12 4.9l7.4 6.5"/><path d="M6.3 9.9V19a1 1 0 0 0 1 1h9.4a1 1 0 0 0 1-1V9.9"/><path d="M9.9 20v-4.5h4.2V20"/></svg></span>Home<span class="drw-chev">&rsaquo;</span></a>
+      <a data-page="collection" href="./#collection"><span class="drw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3.4 5.2L12 20 3.6 9.2 7 4z"/><path d="M3.6 9.2h16.8"/><path d="M9.6 9.2 12 20l2.4-10.8"/><path d="M7 4l2.6 5.2L12 4.6 14.4 9.2 17 4"/></svg></span>The Collection<span class="drw-chev">&rsaquo;</span></a>
+      <a data-page="explore" href="explore"><span class="drw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2.1 4.9-4.9 2.1 2.1-4.9z"/></svg></span>Explore<span class="drw-chev">&rsaquo;</span></a>
+      <a data-page="nails" href="nails"><span class="drw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5h4V9h-4z"/><path d="M9.4 9h5.2c1 1.3 1.6 2.8 1.6 4.4V18a2.9 2.9 0 0 1-2.9 2.9h-2.6A2.9 2.9 0 0 1 7.8 18v-4.6c0-1.6.6-3.1 1.6-4.4z"/></svg></span>Nails<span class="drw-chev">&rsaquo;</span></a>
     </nav>
     <div class="drw-foot">
       <a class="drw-talk" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a>
@@ -1929,16 +1946,8 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
     if (!box) return;
     if (!USER) {
       if (!DONE && sess()) { box.innerHTML = '<p class="acct-note">Checking your sign-in&hellip;</p>'; return; }
-      box.innerHTML = '<div class="acct-hero"><span class="acct-coin"><img src="favicon-512.png" alt=""></span>'
-        + '<h4 class="acct-wel">Welcome to Noor Maison</h4>'
-        + '<p class="acct-sub">Your account keeps your orders and details in one place.</p></div>'
-        + '<ul class="acct-perks">'
-        + '<li><span class="acct-ic">' + IC_BOLT + '</span><span class="acct-pt"><strong>Faster ordering</strong><small>Your phone and address stay saved</small></span></li>'
-        + '<li><span class="acct-ic">' + IC_BAG + '</span><span class="acct-pt"><strong>All your orders in one place</strong><small>Every order on this phone, kept together</small></span></li>'
-        + '<li><span class="acct-ic">' + IC_SPARK + '</span><span class="acct-pt"><strong>First word on new pieces</strong><small>Be signed in and ready when new pieces land</small></span></li></ul>'
-        + '<a class="acct-gbtn acct-choice" href="login?mode=signin&next=' + encodeURIComponent((location.pathname.split('/').pop() || './') + location.search) + '">Sign in</a>'
-        + '<a class="acct-gbtn acct-choice acct-ghost" href="login?mode=signup&next=' + encodeURIComponent((location.pathname.split('/').pop() || './') + location.search) + '">Create account</a>'
-        + '<p class="acct-guestline">One tap with Google, or your email &mdash; on the next screen.</p>';
+      box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>'
+        + '<p class="acct-one">Sign in to order faster &mdash; your details stay in one place.</p>';
       var agEl = document.getElementById('acctGoogle'); if (agEl) agEl.addEventListener('click', signIn);
       return;
     }
@@ -1956,13 +1965,9 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
     box.innerHTML =
       '<div class="acct-head">' + (pic ? '<img class="acct-ava" s' + 'rc="' + esc(pic) + '" alt="" referrerpolicy="no-referrer">' : '<span class="acct-ava acct-ava-fb">' + esc(String(name).charAt(0).toUpperCase()) + '</span>')
       + '<div><p class="acct-name">' + esc(name) + '</p><p class="acct-mail">' + esc(USER.email || '') + '</p></div></div>'
-      + '<label class="acct-f">Phone (WhatsApp)<input id="acctPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" value="' + esc((PROFILE && PROFILE.phone) || '') + '"></label>'
-      + '<label class="acct-f">Delivery address<textarea id="acctAddr" rows="3" placeholder="House, street, city, PIN code">' + esc((PROFILE && PROFILE.address) || '') + '</textarea></label>'
-      + '<p class="acct-msg" id="acctMsg" hidden></p>'
-      + '<button type="button" class="acct-save" id="acctSave">Save my details</button>'
-      + oh
-      + '<button type="button" class="acct-out" id="acctOut">Sign out</button>';
-    document.getElementById('acctSave').addEventListener('click', saveProfile);
+      + '<div class="acct-actions"><button type="button" class="acct-orders-btn" id="acctOrders">My orders</button>'
+      + '<button type="button" class="acct-out" id="acctOut">Sign out</button></div>';
+    document.getElementById('acctOrders').addEventListener('click', function(){ var sh = document.getElementById('setSheet'); if (sh) sh.classList.remove('open'); document.body.classList.remove('no-scroll'); if (window.__openOrders) window.__openOrders(); });
     document.getElementById('acctOut').addEventListener('click', signOut);
   }
   function signIn(){
@@ -2195,6 +2200,18 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
     if(u){ btn.classList.add('signed'); return; }
     if(tries < 24) setTimeout(paint, 250);
   })();
+})();
+</script>
+
+<script>
+/* Current-page state in the drawer (sidebar redesign 2026-12-05):
+   product pages count as Explore, like the top bar. */
+(function () {
+  var p = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var key = 'home';
+  if (p === 'explore' || p === 'product') key = 'explore';
+  else if (p === 'nails') key = 'nails';
+  document.querySelectorAll('.drw-nav a[data-page]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-page') === key); });
 })();
 </script>
 </body>
