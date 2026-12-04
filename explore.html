@@ -659,6 +659,13 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
   .drw-ic svg{width:21px;height:21px}
   .drw-nav a.on{background:linear-gradient(165deg,rgba(201,162,39,.24),rgba(201,162,39,.12));font-weight:700;color:#2B2010;box-shadow:0 6px 16px rgba(88,62,20,.12),inset 0 0 0 1px rgba(176,141,69,.4)}
   .drw-nav a.on .drw-ic{color:#7C5A1E}
+  .acct-head .acct-out-strip{margin:0 0 0 auto;padding:8px 6px;width:auto;border:none;background:none;box-shadow:none}
+  #drwOrders[hidden]{display:none!important}
+  .acct-head>div{flex:1;min-width:0}
+  .acct-head .acct-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acct-head .acct-out-strip{white-space:nowrap;flex:none}
+  #setSheet .acct-name{font-size:18px}
+  .drw-nav2{margin-top:2px}
   .acct-actions .acct-out{display:block;margin:0;padding:10px 14px;width:auto;min-height:44px;border:none;background:none;color:rgba(58,42,18,.62);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
 </style>
 </head>
@@ -886,6 +893,7 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
       <a data-page="explore" href="explore"><span class="drw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2.1 4.9-4.9 2.1 2.1-4.9z"/></svg></span>Explore<span class="drw-chev">&rsaquo;</span></a>
       <a data-page="nails" href="nails"><span class="drw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5h4V9h-4z"/><path d="M9.4 9h5.2c1 1.3 1.6 2.8 1.6 4.4V18a2.9 2.9 0 0 1-2.9 2.9h-2.6A2.9 2.9 0 0 1 7.8 18v-4.6c0-1.6.6-3.1 1.6-4.4z"/></svg></span>Nails<span class="drw-chev">&rsaquo;</span></a>
     </nav>
+    <div class="drw-nav drw-nav2"><a id="drwOrders" href="#" hidden><span class="drw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.6 10V6.8a3.4 3.4 0 0 1 6.8 0V10"/></svg></span>My Orders<span class="drw-chev">&rsaquo;</span></a></div>
     <div class="drw-foot">
       <a class="drw-talk" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a>
       <p class="drw-fine">Anti-tarnish &middot; Korean imported &middot; Hyderabad</p>
@@ -1964,10 +1972,8 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
     }
     box.innerHTML =
       '<div class="acct-head">' + (pic ? '<img class="acct-ava" s' + 'rc="' + esc(pic) + '" alt="" referrerpolicy="no-referrer">' : '<span class="acct-ava acct-ava-fb">' + esc(String(name).charAt(0).toUpperCase()) + '</span>')
-      + '<div><p class="acct-name">' + esc(name) + '</p><p class="acct-mail">' + esc(USER.email || '') + '</p></div></div>'
-      + '<div class="acct-actions"><button type="button" class="acct-orders-btn" id="acctOrders">My orders</button>'
-      + '<button type="button" class="acct-out" id="acctOut">Sign out</button></div>';
-    document.getElementById('acctOrders').addEventListener('click', function(){ var sh = document.getElementById('setSheet'); if (sh) sh.classList.remove('open'); document.body.classList.remove('no-scroll'); if (window.__openOrders) window.__openOrders(); });
+      + '<div><p class="acct-name">' + esc(name) + '</p></div>'
+      + '<button type="button" class="acct-out acct-out-strip" id="acctOut">Sign out</button></div>';
     document.getElementById('acctOut').addEventListener('click', signOut);
   }
   function signIn(){
@@ -2212,6 +2218,16 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
   if (p === 'explore' || p === 'product') key = 'explore';
   else if (p === 'nails') key = 'nails';
   document.querySelectorAll('.drw-nav a[data-page]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-page') === key); });
+})();
+</script>
+
+<script>
+/* My Orders row in the drawer (Flipkart structure, 2026-12-05): visible
+   only while signed in; tapping closes the drawer, opens Your Orders. */
+(function(){
+  var row = document.getElementById('drwOrders'); if(!row) return;
+  row.addEventListener('click', function(e){ e.preventDefault(); var sh = document.getElementById('setSheet'); if(sh) sh.classList.remove('open'); if(window.__openOrders) window.__openOrders(); });
+  (function paint(){ var u = (window.NM_AUTH && window.NM_AUTH.user()) || null; row.hidden = !u; setTimeout(paint, 1200); })();
 })();
 </script>
 </body>
