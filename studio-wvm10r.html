@@ -219,6 +219,7 @@
 
   .row{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.9rem}
   .ord-amount{font-size:1.15rem; font-weight:700; color:var(--ink); white-space:nowrap}
+  .ord-buyer{display:inline-block;margin:2px 0 2px;padding:3px 10px;border-radius:999px;background:#e7f4ec;color:#14532D;font-size:12.5px;font-weight:600}
 
   /* piece card action pills */
   [data-edit]{background:var(--ink); border-color:var(--ink); color:#ffffff; font-weight:600}
@@ -1060,6 +1061,7 @@ function renderOrders(){
       + '</div>'
       + '<div class="ord-prod"><span class="ord-thumb"><span class="ord-mono">NM</span>' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy" onload="this.classList.add(\'in\')" onerror="this.remove()">' : '') + '</span><p class="ord-pname">' + esc(unesc(o.product_name)) + ' × ' + esc(o.qty) + '</p></div>'
       + '<div>' + esc(unesc(o.name)) + ' · <a class="tel" href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a></div>'
+      + (o.buyer_email ? '<div><span class="ord-buyer">Signed-in buyer: ' + esc(o.buyer_name || 'Customer') + ' · ' + esc(o.buyer_email) + '</span></div>' : (o.user_id ? '<div><span class="ord-buyer">Signed-in buyer</span></div>' : ''))
       + '<div style="color:var(--muted); font-size:14.5px; margin:4px 0 10px">' + esc(unesc(o.address)) + '</div>'
       + '<label style="font-weight:500; font-size:14px">Order step: </label>'
       + '<select class="status-sel" data-status="' + esc(o.id) + '">' + opts + '</select>'
