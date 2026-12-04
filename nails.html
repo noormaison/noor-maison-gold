@@ -17,16 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "JewelryStore", "@id": "https://noormaisonbysaba.com/#store", "name": "Noor Maison by Saba", "url": "https://noormaisonbysaba.com/", "description": "Korean-imported, anti-tarnish jewellery and press-on nail sets in Noorkhan Bazar, Hyderabad — necklace sets, earrings, bracelets, pendants and Turkish bracelets, with free shipping on orders above ₹499.", "telephone": "+91-8686690764", "email": "noormaisonbysaba@gmail.com", "priceRange": "₹₹", "currenciesAccepted": "INR", "paymentAccepted": "UPI", "address": {"@type": "PostalAddress", "streetAddress": "22-1-809, Noorkhan Bazar", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500024", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 17.37761, "longitude": 78.48805}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Noor+Maison+by+Saba+Noorkhan+Bazar+Hyderabad", "sameAs": ["https://www.instagram.com/noormaison_by_saba"], "areaServed": ["Hyderabad", "Telangana", "India"]}, {"@type": "WebSite", "@id": "https://noormaisonbysaba.com/#website", "url": "https://noormaisonbysaba.com/", "name": "Noor Maison by Saba", "publisher": {"@id": "https://noormaisonbysaba.com/#store"}}]}</script>
 <!-- /nm-seo -->
-<style>
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/CormorantGaramond-500-italic.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/CormorantGaramond-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/CormorantGaramond-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Italiana';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Italiana-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Manrope-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/Manrope-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/Manrope-700-normal.woff2) format('woff2')}@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/GreatVibes-400-normal.woff2) format('woff2')}
-
-</style>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   /* =====================================================================
      NAILS PAGE — a SHELL for now (added 2026-11-27).
@@ -379,6 +370,26 @@
 /* SEO FIXES 2026-12-03 (card-name-link): catalogue card names are real links now — same dress, no underline. */
 .prod .meta h3 a{color:inherit;text-decoration:none}
 </style>
+
+<style>
+  /* ===== Perfect Portfolio footer on white (user order, 2026-12-04) ===== */
+  .foot2{background:#fff;width:100vw;margin-left:calc(50% - 50vw);text-align:center;padding:48px 20px 64px}
+  .foot2-c{font-family:'Manrope',sans-serif;font-size:14px;color:#8a8172;margin:0}
+  .foot2-l{font-family:'Manrope',sans-serif;font-size:14px;color:#8a8172;margin:10px 0 0}
+  .foot2-l a{color:#8a8172;text-decoration:none;transition:color .25s ease}
+  .foot2-l a:hover{color:#1c1710}
+  .foot2-dot{margin:0 12px}
+  @media (max-width:760px){
+    .foot2{padding-bottom:128px}
+    .foot2-l a{display:inline-block;padding:14px 6px;margin:-14px -6px}
+  }
+</style>
+
+<style>
+  /* Profile button in the top bar (2026-12-04) */
+  .nb-acct{padding:0;overflow:hidden}
+  .nb-acct img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -417,7 +428,8 @@
              where catalogue search lives. When nail products arrive, copy
              explore.html's search modal + script here and wire this button
              to it instead. -->
-        <a class="nb-search" href="explore" aria-label="Search the catalogue (on the Explore page)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></a>
+        <button class="nb-search nb-acct" id="acctBtn" aria-label="Your account" title="Your account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5.2 19.4c1.1-3.1 3.7-4.7 6.8-4.7s5.7 1.6 6.8 4.7"/></svg></button>
+          <a class="nb-search" href="explore" aria-label="Search the catalogue (on the Explore page)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></a>
         <a class="nb-cta" href="./#collection">The Collection</a>
       </div>
     </nav>
@@ -439,16 +451,16 @@
          opens the set's own page, where ordering lives.)
          …and delete the .soon card below at the same time. -->
     <div class="grid" id="nailGrid">
-        <article class="prod rv" id="nail-1" data-cat="Nail Set" data-keys="dusty pink cat eye gold swirl flower press on nails"><div class="ph" data-preview="nail-1"><img loading="eager" fetchpriority="high" decoding="async" src="nails/web/nail01.webp" alt="Dusty Pink Cat-Eye Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-1">Dusty Pink Cat-Eye Set</a></h3></div></article>
-        <article class="prod rv" id="nail-2" data-cat="Nail Set" data-keys="mauve pink cat eye silver french crystal press on nails"><div class="ph" data-preview="nail-2"><img loading="eager" fetchpriority="high" decoding="async" src="nails/web/nail02.webp" alt="Mauve Cat-Eye Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-2">Mauve Cat-Eye Set</a></h3></div></article>
-        <article class="prod rv" id="nail-3" data-cat="Nail Set" data-keys="nude pink gold glitter fade press on nails"><div class="ph" data-preview="nail-3"><img loading="eager" fetchpriority="high" decoding="async" src="nails/web/nail03.webp" alt="Nude Pink Glitter Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-3">Nude Pink Glitter Set</a></h3></div></article>
-        <article class="prod rv" id="nail-4" data-cat="Nail Set" data-keys="chocolate brown gold foil flower press on nails"><div class="ph" data-preview="nail-4"><img loading="eager" decoding="async" src="nails/web/nail04.webp" alt="Chocolate Gold-Foil Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-4">Chocolate Gold-Foil Set</a></h3></div></article>
-        <article class="prod rv" id="nail-5" data-cat="Nail Set" data-keys="dusty rose glitter pearl petal press on nails"><div class="ph" data-preview="nail-5"><img loading="eager" decoding="async" src="nails/web/nail05.webp" alt="Dusty Rose Pearl Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-5">Dusty Rose Pearl Set</a></h3></div></article>
-        <article class="prod rv" id="nail-6" data-cat="Nail Set" data-keys="matte chocolate white stripes heart dots press on nails"><div class="ph" data-preview="nail-6"><img loading="eager" decoding="async" src="nails/web/nail06.webp" alt="Chocolate & White Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-6">Chocolate & White Set</a></h3></div></article>
-        <article class="prod rv" id="nail-7" data-cat="Nail Set" data-keys="nude cream crystal drops flower press on nails"><div class="ph" data-preview="nail-7"><img loading="lazy" decoding="async" src="nails/web/nail07.webp" alt="Nude Crystal Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-7">Nude Crystal Set</a></h3></div></article>
-        <article class="prod rv" id="nail-8" data-cat="Nail Set" data-keys="pink red french tips dots gold rhinestone press on nails"><div class="ph" data-preview="nail-8"><img loading="lazy" decoding="async" src="nails/web/nail08.webp" alt="Pink French-Tip Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-8">Pink French-Tip Set</a></h3></div></article>
-        <article class="prod rv" id="nail-9" data-cat="Nail Set" data-keys="champagne gold glitter crystal pearl press on nails"><div class="ph" data-preview="nail-9"><img loading="lazy" decoding="async" src="nails/web/nail09.webp" alt="Champagne Crystal Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-9">Champagne Crystal Set</a></h3></div></article>
-        <article class="prod rv" id="nail-10" data-cat="Nail Set" data-keys="pale pink glitter bronze swirl daisy press on nails"><div class="ph" data-preview="nail-10"><img loading="lazy" decoding="async" src="nails/web/nail10.webp" alt="Pale Pink Daisy Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-10">Pale Pink Daisy Set</a></h3></div></article>
+        <article class="prod rv" id="nail-1" data-cat="Nail Set" data-keys="dusty pink cat eye gold swirl flower press on nails"><div class="ph" data-preview="nail-1"><img loading="eager" fetchpriority="high" decoding="async" src="nails/web/nail01.webp" alt="Dusty Pink Cat-Eye Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-1">Dusty Pink Cat-Eye Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-2" data-cat="Nail Set" data-keys="mauve pink cat eye silver french crystal press on nails"><div class="ph" data-preview="nail-2"><img loading="eager" fetchpriority="high" decoding="async" src="nails/web/nail02.webp" alt="Mauve Cat-Eye Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-2">Mauve Cat-Eye Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-3" data-cat="Nail Set" data-keys="nude pink gold glitter fade press on nails"><div class="ph" data-preview="nail-3"><img loading="eager" fetchpriority="high" decoding="async" src="nails/web/nail03.webp" alt="Nude Pink Glitter Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-3">Nude Pink Glitter Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-4" data-cat="Nail Set" data-keys="chocolate brown gold foil flower press on nails"><div class="ph" data-preview="nail-4"><img loading="eager" decoding="async" src="nails/web/nail04.webp" alt="Chocolate Gold-Foil Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-4">Chocolate Gold-Foil Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-5" data-cat="Nail Set" data-keys="dusty rose glitter pearl petal press on nails"><div class="ph" data-preview="nail-5"><img loading="eager" decoding="async" src="nails/web/nail05.webp" alt="Dusty Rose Pearl Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-5">Dusty Rose Pearl Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-6" data-cat="Nail Set" data-keys="matte chocolate white stripes heart dots press on nails"><div class="ph" data-preview="nail-6"><img loading="eager" decoding="async" src="nails/web/nail06.webp" alt="Chocolate & White Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-6">Chocolate & White Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-7" data-cat="Nail Set" data-keys="nude cream crystal drops flower press on nails"><div class="ph" data-preview="nail-7"><img loading="lazy" decoding="async" src="nails/web/nail07.webp" alt="Nude Crystal Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-7">Nude Crystal Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-8" data-cat="Nail Set" data-keys="pink red french tips dots gold rhinestone press on nails"><div class="ph" data-preview="nail-8"><img loading="lazy" decoding="async" src="nails/web/nail08.webp" alt="Pink French-Tip Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-8">Pink French-Tip Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-9" data-cat="Nail Set" data-keys="champagne gold glitter crystal pearl press on nails"><div class="ph" data-preview="nail-9"><img loading="lazy" decoding="async" src="nails/web/nail09.webp" alt="Champagne Crystal Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-9">Champagne Crystal Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
+        <article class="prod rv" id="nail-10" data-cat="Nail Set" data-keys="pale pink glitter bronze swirl daisy press on nails"><div class="ph" data-preview="nail-10"><img loading="lazy" decoding="async" src="nails/web/nail10.webp" alt="Pale Pink Daisy Set — press-on nail set"></div><div class="meta"><h3><a href="product?p=nail-10">Pale Pink Daisy Set</a></h3><p class="p-price"><span class="p-now">₹599</span></p></div></article>
     </div>
 
 </section>
@@ -456,10 +468,9 @@
 
 <div class="endpanel">
   
-<footer class="foot">
-    <p class="foot-c">&copy; 2026 Noor Maison by Saba</p>
-    <p class="foot-l">Noor Maison by Saba · <a href="https://www.google.com/maps/search/?api=1&query=Noor+Maison+by+Saba+Noorkhan+Bazar+Hyderabad" target="_blank" rel="noopener">22-1-809 Noorkhan Bazar, Hyderabad 500024</a><span class="dot" aria-hidden="true">&middot;</span><a href="tel:+91-8686690764">Call 86866 90764</a></p>
-    <p class="foot-l"><a href="./">Home</a><span class="dot" aria-hidden="true">&middot;</span><a href="./#collection">The Collection</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram @noormaison_by_saba</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a><span class="dot" aria-hidden="true">·</span><a href="privacy">Privacy</a><span class="dot" aria-hidden="true">·</span><a href="terms">Terms</a></p>
+<footer class="foot2">
+    <p class="foot2-c">&copy; 2026 Noor Maison by Saba — Hyderabad, India</p>
+    <p class="foot2-l"><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram @noormaison_by_saba</a><span class="foot2-dot" aria-hidden="true">·</span><a href="./#collection">The Collection</a><span class="foot2-dot" aria-hidden="true">·</span><a href="privacy">Privacy</a><span class="foot2-dot" aria-hidden="true">·</span><a href="terms">Terms</a></p>
   </footer>
 </div>
 
@@ -1070,7 +1081,9 @@
         if(row.price == null) return;
         var card = document.getElementById(row.id);
         var meta = card && card.querySelector('.meta');
-        if(!meta || meta.querySelector('.p-price')) return;
+        var bakedP = meta && meta.querySelector('.p-price .p-now');
+        if(bakedP){ bakedP.textContent = '₹' + Number(row.price).toLocaleString('en-IN'); return; }
+        if(!meta) return;
         var p = document.createElement('p'); p.className = 'p-price';
         var html = '<span class="p-now">₹' + Number(row.price).toLocaleString('en-IN') + '</span>';
         if(row.mrp && row.mrp > row.price)
@@ -1082,6 +1095,31 @@
     })
     .catch(function(){});
 } catch(e){} })();
+</script>
+
+<script>
+/* Profile button (2026-12-04): opens the account sheet from the top bar
+   on every screen size; shows the signed-in buyer's photo when there is one. */
+(function(){
+  var btn = document.getElementById('acctBtn'); if(!btn) return;
+  var sheet = document.getElementById('setSheet');
+  btn.addEventListener('click', function(){ if(sheet) sheet.classList.add('open'); });
+  if(sheet){ var sc = sheet.querySelector('[data-close]'); if(sc) sc.addEventListener('click', function(){ sheet.classList.remove('open'); }); }
+  var tries = 0;
+  (function paint(){
+    tries++;
+    var u = (window.NM_AUTH && window.NM_AUTH.user()) || null;
+    if(u){
+      var md = u.user_metadata || {};
+      var pic = md.avatar_url || md.picture;
+      if(pic) btn.innerHTML = '<img src="' + pic + '" alt="">';
+      var nm = md.full_name || md.name;
+      if(nm) btn.setAttribute('aria-label', 'Your account — ' + nm);
+      return;
+    }
+    if(tries < 24) setTimeout(paint, 250);
+  })();
+})();
 </script>
 </body>
 </html>
