@@ -668,6 +668,13 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
   .drw-nav2{margin-top:2px}
   .acct-actions .acct-out{display:block;margin:0;padding:10px 14px;width:auto;min-height:44px;border:none;background:none;color:rgba(58,42,18,.62);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
 </style>
+<style>
+/* Sheet text colour at every width (2026-12-05): the base sheet colour
+   rule lives inside the phone media block; above 760px the order and
+   orders panels inherited the dark-zone --ink (near-white) and their
+   headings rendered white on cream. Re-assert the ink outside the block. */
+.set-sheet .panel{color:#1a1712}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
