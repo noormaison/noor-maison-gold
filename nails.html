@@ -405,7 +405,7 @@
   #setSheet .scrim{position:absolute;inset:0;background:rgba(12,10,7,.45);opacity:0;transition:opacity .32s ease}
   #setSheet.open .scrim{opacity:1}
   #setSheet .panel{position:absolute}
-  #setSheet .panel{left:auto;right:10px;top:10px;bottom:10px;width:min(84vw,332px);max-height:none;margin:0;border-radius:26px;background:linear-gradient(165deg,#FCF8F0 0%,#F5EDDC 100%);box-shadow:-24px 0 60px rgba(43,32,16,.28),0 18px 40px rgba(43,32,16,.18);transform:translateX(calc(100% + 24px));transition:transform .55s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:18px 18px 16px;overflow:hidden}
+  #setSheet .panel{left:auto;right:0;top:0;bottom:0;width:min(84vw,332px);max-height:none;margin:0;border-radius:26px 0 0 26px;background:linear-gradient(165deg,#FCF8F0 0%,#F5EDDC 100%);box-shadow:-24px 0 60px rgba(43,32,16,.28),0 18px 40px rgba(43,32,16,.18);transform:translateX(calc(100% + 24px));transition:transform .55s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:18px 18px 16px;overflow:hidden}
   #setSheet.open .panel{transform:none}
   #setSheet .grab{display:none}
   #setSheet #acctBody{flex:1 1 auto;overflow-y:auto;min-height:0}
@@ -450,6 +450,7 @@
   .acct-head .acct-out-strip{white-space:nowrap;flex:none}
   #setSheet .acct-name{font-size:18px}
   .drw-nav2{margin-top:2px}
+  #setSheet .drw-foot{margin-top:auto}
   .acct-actions .acct-out{display:block;margin:0;padding:10px 14px;width:auto;min-height:44px;border:none;background:none;color:rgba(58,42,18,.62);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
 </style>
 <style>
