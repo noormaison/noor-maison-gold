@@ -2232,9 +2232,7 @@ h1.tagline{font-weight:400}
               <button type="button" class="ord-place" id="rzpPayBtn">Pay with Razorpay</button>
               <p class="ord-fine" id="rzpNote"></p>
             </div>
-        <p class="ord-fine">Saba will confirm your order herself. Your order is saved under Cart &rarr; Your Orders.</p>
-        <a class="ord-place ord-ig" id="ordIgBtn" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Send this order to Saba on Instagram</a>
-        <p class="ord-ig-note">Tap the button above — your order details are copied for you. Just paste them in the Instagram chat and press send.</p>
+        <p class="ord-fine">Saba will confirm your order herself. Your order is saved under Bag &rarr; Your Orders.</p>
         <button type="button" class="ord-place" id="ordDoneBtn">Done</button>
       </div>
     </div>
@@ -2795,7 +2793,7 @@ h1.tagline{font-weight:400}
   window.__openOrders = function(){
     var box = document.getElementById('ordList'); var all = orders();
     if(!all.length){ box.innerHTML = '<p class="ord-empty">No orders yet. Pick a piece from the Collection and tap Order.</p>'; }
-    else { box.innerHTML = all.map(function(o){ return '<div class="ord-item"><b>' + o.name + ' \u00d7 ' + o.qty + '</b><p>Order ID ' + o.oid + ' \u00b7 ' + new Date(o.when).toLocaleDateString('en-IN', {day:'numeric', month:'short'}) + (o.amount ? ' \u00B7 ' + inr(o.amount) : '') + '<br>Status: Waiting for Saba to confirm</p><a class="ord-ig-link" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener" data-oid="' + o.oid + '">Send this order to Saba on Instagram</a></div>'; }).join('');
+    else { box.innerHTML = all.map(function(o){ return '<div class="ord-item"><b>' + o.name + ' \u00d7 ' + o.qty + '</b><p>Order ID ' + o.oid + ' \u00b7 ' + new Date(o.when).toLocaleDateString('en-IN', {day:'numeric', month:'short'}) + (o.amount ? ' \u00B7 ' + inr(o.amount) : '') + '<br>Status: Waiting for Saba to confirm</p></div>'; }).join('');
     box.querySelectorAll('.ord-ig-link').forEach(function(a){ a.addEventListener('click', function(){ var hit = orders().filter(function(x){ return x.oid === a.getAttribute('data-oid'); })[0]; if(hit) igCopy(hit); }); }); }
     listSheet.classList.add('open');
   };

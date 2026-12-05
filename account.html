@@ -644,7 +644,7 @@
     var all = orders();
     if(!all.length) return '<p class="ord-empty">No orders yet. Pick a piece from the Collection and tap Order.</p>';
     return all.map(function(o){
-      return '<div class="ord-item"><b>' + esc(o.name) + ' \u00d7 ' + o.qty + '</b><p>Order ID ' + esc(o.oid) + ' \u00b7 ' + new Date(o.when).toLocaleDateString('en-IN', {day:'numeric', month:'short'}) + (o.amount ? ' \u00b7 ' + inr(o.amount) : '') + '<br>Status: Waiting for Saba to confirm</p><a class="ord-ig-link" href="' + IG + '" target="_blank" rel="noopener" data-oid="' + esc(o.oid) + '">Send this order to Saba on Instagram</a></div>';
+      return '<div class="ord-item"><b>' + esc(o.name) + ' \u00d7 ' + o.qty + '</b><p>Order ID ' + esc(o.oid) + ' \u00b7 ' + new Date(o.when).toLocaleDateString('en-IN', {day:'numeric', month:'short'}) + (o.amount ? ' \u00b7 ' + inr(o.amount) : '') + '<br>Status: Waiting for Saba to confirm</p></div>';
     }).join('');
   }
   function renderOrders(){
