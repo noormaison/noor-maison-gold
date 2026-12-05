@@ -1491,9 +1491,9 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
                   fetch(FNBASE + '/razorpay-verify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON }, body: JSON.stringify({ razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature, receipt: oid }) })
                     .then(function (r) { return r.json(); })
                     .then(function (v) {
-                      if (v.paid) { rzpBtn.hidden = true; rzpNote.textContent = 'Payment successful \u2014 order confirmed. Saba will dispatch your order.'; }
-                      else { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not be verified yet \u2014 Saba will confirm with you.'; }
-                    }).catch(function () { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not be verified yet \u2014 Saba will confirm with you.'; });
+                      if (v.paid) { rzpBtn.hidden = true; rzpNote.textContent = 'Payment successful \u2014 order confirmed.'; }
+                      else { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not be verified yet \u2014 please try again.'; }
+                    }).catch(function () { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not be verified yet \u2014 please try again.'; });
                 },
                 modal: { ondismiss: function () { rzpBtn.disabled = false; rzpNote.textContent = ''; } } });
               rzp.open();
