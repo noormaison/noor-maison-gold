@@ -2030,9 +2030,10 @@ h1.tagline{font-weight:400}
     <span class="tabgoo" aria-hidden="true"><span class="tabgoo-ball"></span><span class="tabgoo-blob"></span></span>
     <a class="tab on" data-tab="home" href="#stage"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 11.4 12 4.9l7.4 6.5"/><path d="M6.3 9.9V19a1 1 0 0 0 1 1h9.4a1 1 0 0 0 1-1V9.9"/><path d="M9.9 20v-4.5h4.2V20"/></svg></span><span class="tl">Home</span></a>
     <a class="tab" data-tab="explore" href="explore"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2.1 4.9-4.9 2.1 2.1-4.9z"/></svg></span><span class="tl">Explore</span></a>
-    <a class="tab" data-tab="nails" href="nails"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5h4V9h-4z"/><path d="M9.4 9h5.2c1 1.3 1.6 2.8 1.6 4.4V18a2.9 2.9 0 0 1-2.9 2.9h-2.6A2.9 2.9 0 0 1 7.8 18v-4.6c0-1.6.6-3.1 1.6-4.4z"/></svg></span><span class="tl">Nails</span></a>
-    <button type="button" class="tab" data-tab="cart"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.6 10V6.8a3.4 3.4 0 0 1 6.8 0V10"/></svg><span class="bdg" hidden>0</span></span><span class="tl">Cart</span></button>
-    <button class="tab" data-tab="settings" type="button" aria-haspopup="dialog"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8.4M18.8 8H20M4 16h2.6M13 16h7"/><circle cx="15.4" cy="8" r="2.3"/><circle cx="9.6" cy="16" r="2.3"/></svg></span><span class="tl">Settings</span></button>
+    <a class="tab" data-tab="account" href="account"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 19.4c.8-3.2 3.6-4.8 7-4.8s6.2 1.6 7 4.8"/></svg></span><span class="tl">Account</span></a>
+    
+    <button type="button" class="tab" data-tab="cart"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.6 10V6.8a3.4 3.4 0 0 1 6.8 0V10"/></svg><span class="bdg" hidden>0</span></span><span class="tl">Bag</span></button>
+    
   </nav>
   <script>
 /* Tab-goo parking — runs the moment the bar above has been parsed,
@@ -2060,6 +2061,7 @@ h1.tagline{font-weight:400}
     if(f === '' || (f === 'index.html' || f === 'index')) return 'home';
     if((f === 'explore.html' || f === 'explore')) return 'explore';
     if((f === 'nails.html' || f === 'nails')) return 'nails';
+    if((f === 'account.html' || f === 'account')) return 'account';
     return null;
   }
   var from = null;
@@ -2070,9 +2072,9 @@ h1.tagline{font-weight:400}
   window.__tabgooFrom = (start !== active) ? tabs[start].dataset.tab : null;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ window.__tabgooFrom = null; start = active; }
   var W = bar.clientWidth || window.innerWidth;
-  var cx = 2 + (start + 0.5) * (W - 4) / 5, cy = 31;
+  var cx = 2 + (start + 0.5) * (W - 4) / 4, cy = 31;
   var tf = 'translate(' + cx.toFixed(1) + 'px,' + cy + 'px)';
-  goo.querySelector('.tabgoo-ball').style.transform = tf + ' scale(' + (((W - 4) / 5 - 8) / 104).toFixed(3) + ',' + (44 / 32).toFixed(3) + ')';
+  goo.querySelector('.tabgoo-ball').style.transform = tf + ' scale(' + (((W - 4) / 4 - 8) / 104).toFixed(3) + ',' + (44 / 32).toFixed(3) + ')';
   goo.querySelector('.tabgoo-blob').style.transform = tf;
   goo.classList.add('ready');
 })();
