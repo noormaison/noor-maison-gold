@@ -1248,6 +1248,13 @@ h1.tagline{font-weight:400}
    headings rendered white on cream. Re-assert the ink outside the block. */
 .set-sheet .panel{color:#1a1712}
 </style>
+<style>
+/* Header bag (user order 2026-12-05): hamburger retired; bag sits far right of the header pill, search inner. */
+#hdBagBtn{position:relative}
+#hdBagBtn .bdg{top:-2px;right:-2px}
+#cartBtn{position:relative}
+#cartBtn .bdg{top:-2px;right:-2px}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1412,8 +1419,9 @@ h1.tagline{font-weight:400}
 })();
 </script>
 
-          <button class="nb-search nb-acct" id="menuBtn" aria-label="Open menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+          
           <button class="nb-search" id="searchBtn" aria-label="Search the collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
+        <button class="nb-search nb-bagbtn" id="hdBagBtn" aria-label="Your bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.6 10V6.8a3.4 3.4 0 0 1 6.8 0V10"/></svg><span class="bdg" id="hdBagBdg" hidden></span></button>
         </div>
       </nav>
     </div>
@@ -3663,6 +3671,16 @@ h1.tagline{font-weight:400}
   var row = document.getElementById('drwOrders'); if(!row) return;
   row.addEventListener('click', function(e){ e.preventDefault(); var sh = document.getElementById('setSheet'); if(sh) sh.classList.remove('open'); if(window.__openOrders) window.__openOrders(); });
   (function paint(){ var u = (window.NM_AUTH && window.NM_AUTH.user()) || null; row.hidden = !u; setTimeout(paint, 1200); })();
+})();
+</script>
+<script>
+/* Header bag wiring (2026-12-05): badge mirrors the saved-orders count; tap opens Your Orders. */
+(function(){
+  var b = document.getElementById('hdBagBtn') || document.getElementById('cartBtn');
+  var d = document.getElementById('hdBagBdg');
+  function paint(){ try { var n = JSON.parse(localStorage.getItem('nm_orders') || '[]').length; if(d){ d.textContent = n; d.hidden = !n; } } catch(e){} }
+  if(b && b.id === 'hdBagBtn') b.addEventListener('click', function(){ if(window.__openOrders) window.__openOrders(); });
+  paint(); setInterval(paint, 1500);
 })();
 </script>
 </body>
