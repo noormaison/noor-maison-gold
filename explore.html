@@ -683,6 +683,13 @@ window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML7
 #cartBtn{position:relative}
 #cartBtn .bdg{top:-2px;right:-2px}
 </style>
+
+<style>
+/* Your Orders sheet goes SOLID (user, 2026-12-05): the fake-glass gradient
+   from the order sheet bled the page through this text list. Opaque cream,
+   no blur, no see-through. The order sheet keeps its approved fake glass. */
+#myOrders .panel{background:#FBF7EC!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
