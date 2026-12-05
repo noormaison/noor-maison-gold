@@ -474,6 +474,31 @@
    no blur, no see-through. The order sheet keeps its approved fake glass. */
 #myOrders .panel{background:#FBF7EC!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style>
+<style>
+/* Footer = the AIUC design (user pick 2026-12-05): white link columns on
+   top, giant serif wordmark rising out of a gold gradient at the bottom. */
+.foot-aiuc{background:#FFFFFF;padding:0;overflow:hidden;border-top:1px solid rgba(58,42,18,.1)}
+.fa-top{max-width:1560px;margin:0 auto;padding:54px var(--pad,4vw) 6px;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:36px;text-align:left}
+.fa-name{font-family:'Cormorant Garamond',serif;font-size:31px;font-weight:600;letter-spacing:.13em;color:#241B0E;line-height:1.05}
+.fa-name span{color:#A37F2C}
+.fa-blurb{margin-top:12px;font-size:13.5px;line-height:1.65;color:#6D5836;max-width:350px}
+.fa-addr{margin-top:12px;font-size:12.5px;letter-spacing:.05em;color:#8A6D35}
+.fa-col h4{font-size:11.5px;font-weight:700;letter-spacing:.22em;color:#A37F2C;margin-bottom:12px}
+.fa-col a{display:block;padding:5px 0;font-size:14px;color:#4A3A22;text-decoration:none}
+.fa-col a:hover{color:#A37F2C}
+.fa-giant{position:relative;overflow:hidden;margin-top:30px;background:radial-gradient(120% 95% at 18% 0%,rgba(255,238,196,.95),rgba(255,238,196,0) 55%),linear-gradient(180deg,#FFFFFF 0%,#F5E5BC 26%,#E3C078 52%,#B98A2F 78%,#7A5A18 100%)}
+.fa-word{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(54px,14.2vw,250px);line-height:.78;letter-spacing:.015em;text-align:center;color:#FFFBEE;white-space:nowrap;transform:translateY(14%)}
+.fa-copy{margin-top:14px;font-size:12px;color:#8A6D35}
+/* The tabbar's global body padding left an 80px void under the footer -
+   on the emerald ground it showed as a green block. The footer now owns
+   the end of the page: no body padding, and on phone the tabbar clearance
+   lives inside the gold gradient instead. Wordmark shows in full. */
+html body{padding-bottom:0}
+.fa-word{transform:none}
+@media(max-width:760px){.fa-giant{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
+
+@media(max-width:760px){.fa-top{grid-template-columns:1fr 1fr;padding-top:40px}.fa-brand{grid-column:1/-1}}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -647,9 +672,19 @@
 
 <div class="endpanel">
   
-<footer class="foot2">
-    <p class="foot2-c">&copy; 2026 Noor Maison by Saba — Hyderabad, India</p>
-    <p class="foot2-l"><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram @noormaison_by_saba</a><span class="foot2-dot" aria-hidden="true">·</span><a href="./#collection">The Collection</a><span class="foot2-dot" aria-hidden="true">·</span><a href="privacy">Privacy</a><span class="foot2-dot" aria-hidden="true">·</span><a href="terms">Terms</a></p>
+<footer class="foot2 foot-aiuc">
+    <div class="fa-top">
+      <div class="fa-brand">
+        <p class="fa-name">NOOR MAISON <span>BY SABA</span></p>
+        <p class="fa-blurb">Korean-imported, anti-tarnish jewellery — necklace sets, earrings, Turkish bracelets, pendants and rings.</p>
+        <p class="fa-addr">22-1-809 NOORKHAN BAZAR, HYDERABAD 500024</p>
+        <p class="fa-copy">&copy; 2026 Noor Maison by Saba — Hyderabad, India</p>
+      </div>
+      <nav class="fa-col"><h4>SHOP</h4><a href="explore">Explore</a><a href="./#collection">The Collection</a><a href="./#gold-plated">Gold Plated</a><a href="nails">Nails</a></nav>
+      <nav class="fa-col"><h4>HELP</h4><a href="terms">Terms</a><a href="privacy">Privacy</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a></nav>
+      <nav class="fa-col"><h4>CONNECT</h4><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">@noormaison_by_saba</a></nav>
+    </div>
+    <div class="fa-giant"><span class="fa-word" aria-hidden="true">NOOR MAISON</span></div>
   </footer>
 </div>
 
