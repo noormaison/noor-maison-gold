@@ -499,6 +499,18 @@ html body{padding-bottom:0}
 
 @media(max-width:760px){.fa-top{grid-template-columns:1fr 1fr;padding-top:40px}.fa-brand{grid-column:1/-1}}
 </style>
+<style>
+/* BUTTON TREATMENT - from reel DeeuCXtNkjL (Ania Kubow), 2026-12-06:
+   same colour + radius as before; a tint-to-base gradient and FOUR
+   layered shadows (top light / bottom shade / contact / own-colour
+   glow), plus a pressed :active. Each button keeps its own colour. */
+.ord-place{background:linear-gradient(180deg,#5c421e,#2e2010);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(46,32,16,.6)}
+.ord-place.ghost{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.25));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
+.acct-gbtn{background:linear-gradient(180deg,#ffffff,#f4ecd9);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
+.acct-btn{background:linear-gradient(180deg,#ffffff,#f6efdd);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
+.nb-cta{background:linear-gradient(180deg,#5f4525,#3a2a12);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.6)}
+.ord-place:active,.ord-place.ghost:active,.acct-gbtn:active,.acct-btn:active,.nb-cta:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):

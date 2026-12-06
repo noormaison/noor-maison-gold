@@ -1296,6 +1296,28 @@ body{background:#FFFFFF!important}
 .site-sec .prod .meta{border:1px solid rgba(58,42,18,.13);box-shadow:0 8px 20px rgba(43,32,16,.07)}
 .bs-title,.sec-title{color:#3A2A12}
 </style>
+<style>
+/* BUTTON TREATMENT - from reel DeeuCXtNkjL (Ania Kubow), 2026-12-06:
+   same colour + radius as before; a tint-to-base gradient and FOUR
+   layered shadows (top light / bottom shade / contact / own-colour
+   glow), plus a pressed :active. Each button keeps its own colour. */
+.ord-place{background:linear-gradient(180deg,#5c421e,#2e2010);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(46,32,16,.6)}
+.ord-place.ghost{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.25));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
+.qty button{background:linear-gradient(180deg,#ffffff,#f2e8d0);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.28)}
+.acct-gbtn{background:linear-gradient(180deg,#ffffff,#f4ecd9);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
+.acct-btn{background:linear-gradient(180deg,#ffffff,#f6efdd);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
+.lg-gbtn{background:linear-gradient(180deg,#57431f,#2b2010);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(43,32,16,.6)}
+.pill{background:linear-gradient(180deg,#5f4525,#3a2a12);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.6)}
+.big-cta{background:linear-gradient(180deg,#5f4525,#3a2a12);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.6)}
+.nb-cta{background:linear-gradient(180deg,#5f4525,#3a2a12);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.6)}
+.pill.ghost{background:linear-gradient(180deg,rgba(255,250,235,.6),rgba(255,248,230,.32));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.25)}
+.view-btn{background:linear-gradient(180deg,#2b271e,#14120e);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(20,18,14,.55)}
+.rail-btn{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.15));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(26,23,18,.2)}
+.sm-tag.on{box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(163,127,44,.5)}
+.sm-tag{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.2));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.18)}
+.rail-btn:hover{background:linear-gradient(180deg,#2b271e,#1a1712);color:#f5f1ea}
+.ord-place:active,.ord-place.ghost:active,.qty button:active,.acct-gbtn:active,.acct-btn:active,.lg-gbtn:active,.pill:active,.big-cta:active,.nb-cta:active,.pill.ghost:active,.view-btn:active,.rail-btn:active,.sm-tag.on:active,.sm-tag:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):

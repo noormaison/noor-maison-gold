@@ -226,6 +226,17 @@
 
 </style>
 <style>#myOrders .panel{background:#FBF7EC!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
+<style>
+/* BUTTON TREATMENT - from reel DeeuCXtNkjL (Ania Kubow), 2026-12-06:
+   same colour + radius as before; a tint-to-base gradient and FOUR
+   layered shadows (top light / bottom shade / contact / own-colour
+   glow), plus a pressed :active. Each button keeps its own colour. */
+.ord-place{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.25));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
+.ord-place.ghost{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.25));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
+.savebtn{background:linear-gradient(180deg,#5c421e,#2e2010);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(46,32,16,.6)}
+.signout{background:linear-gradient(180deg,#ffffff,#f7efdb);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(124,90,30,.22)}
+.ord-place:active,.ord-place.ghost:active,.savebtn:active,.signout:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
+</style>
 </head>
 <body>
 <div id="acctBody" hidden></div>
