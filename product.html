@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- nm-seo -->
 <meta name="description" content="Buy this piece from Noor Maison by Saba — Korean-imported, anti-tarnish jewellery from Noorkhan Bazar, Hyderabad. Order on the website and pay by UPI after Saba confirms.">
-<link rel="canonical" href="https://noormaisonbysaba.com/product">
+<link rel="canonical" id="nmCanon" href="https://noormaisonbysaba.com/product"><script>/* Per-piece canonical (GSC fix, 2026-12-07): this one template serves every piece at ?p=<id>, so the canonical must point at the piece's own URL. Set it synchronously in the head, before anything loads - the old static tag pointed every piece at bare /product, which is why Google discarded it and chose its own. */(function(){var p=new URLSearchParams(location.search).get("p");if(p){document.getElementById("nmCanon").href="https://noormaisonbysaba.com/product?p="+encodeURIComponent(p);}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Noor Maison by Saba">
 <meta property="og:title" content="Noor Maison by Saba — Jewellery in Hyderabad">
@@ -779,6 +779,37 @@ html body{padding-bottom:0}
 .gal-nav{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.6));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.22)}
 .sb-order{box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(163,127,44,.55)}
 .ord-place:active,.ord-place.ghost:active,.qty button:active,.acct-gbtn:active,.acct-btn:active,.lg-gbtn:active,.pd-orderbtn:active,.gal-nav:active,.sb-order:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
+</style>
+<style>
+/* METALLIC GOLD (user order 2026-12-07): every flat gold on the site
+   becomes the footer's metallic family - champagne highlight at the
+   top, rich gold through the middle, deep bronze at the bottom.
+   Fills get the vertical metallic gradient; gold text gets the same
+   gradient clipped to the letters (deep-weighted on light grounds,
+   bright on dark); thin strokes/icons take the family's deep bronze. */
+.navbar,.talk-fab,.arc-btn,.offer-foot,.sb-order{background:linear-gradient(180deg,#F0DCAE 0%,#E3C078 36%,#B98A2F 74%,#96762F 100%)}
+.pd-orderbtn{background:linear-gradient(180deg,#D9B45F 0%,#B98A2F 42%,#8A6420 80%,#7C5A1E 100%)}
+.goo-ball,.goo-blob,.tabgoo-ball,.tabgoo-blob{background:radial-gradient(120% 130% at 30% 20%,#F5E5BC 0%,#E3C078 34%,#B98A2F 72%,#8A6420 100%)}
+.tabbar .tab .bdg{background:linear-gradient(180deg,#E3C078,#B98A2F)}
+.gal-dots i.on,.pv-dots i.on{background:linear-gradient(180deg,#E3C078,#96762F)}
+.endpanel{background:linear-gradient(180deg,#E9CD8A 0%,#C8AE84 45%,#B98A2F 125%)}
+.ord-total{background:linear-gradient(180deg,#96762F 0%,#C9A24A 40%,#8A6420 74%,#6E4F14 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ord-cat,.ord-lab,.ord-f,.set-sheet .k,.set-sheet .v a,.sm-row .mt .low,.arc-eyebrow,.offer-line b,.pd-crumbs a,.ex-sub a,.foot .foot-l a,.endpanel .foot-l a,.ord-ig-link,.wish-item .wprice,.acct-h,.acct-ava-fb,.ld-by,.fa-col h4,.tabbar .tab.on .tl,.sb-talk,.pd-talk{background:linear-gradient(180deg,#8A6420 0%,#A37F2C 45%,#6E4F14 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prize-text .offer-line b{background:linear-gradient(180deg,#FFF6DC 0%,#E6C87C 55%,#C9A24A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mq-track{background:linear-gradient(180deg,#FFF6DC 0%,#E6C87C 55%,#C9A24A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nb-cta,.pill,.big-cta,.disc,.bento .disc{color:#F5E5BC}
+.ld-sprig path{stroke:#7A5A18}
+.sm-inputrow svg{color:#7A5A18}
+.sm-inputrow input{caret-color:#7A5A18}
+.off-list svg{color:#B98A2F}
+.tabbar .tab.on svg{fill:#B98A2F}
+.pv-thumbs button.on,.gal-thumbs button.on{border-color:#B98A2F}
+.acct-ava{box-shadow:0 0 0 2px #faf6ee,0 0 0 4px #B98A2F}
+.acct-f input:focus,.acct-f textarea:focus{border-color:#B98A2F}
+.sb-talk,.pd-talk{border-color:#7A5A18}
+#ordDelInfo{color:#7A5A18}
+.acct-f{color:#7A5A18}
+.mq-seq i{color:#C9A24A}
 </style>
 </head>
 <body>
@@ -1992,7 +2023,7 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
           .then(function (o) {
             if (!o.id) throw new Error('no order');
             loadRzp(function () {
-              var rzp = new Razorpay({ key: PAY.razorpayKeyId, order_id: o.id, amount: o.amount, currency: 'INR', name: 'Noor Maison by Saba', description: oid, prefill: { name: name, contact: phone }, theme: { color: '#7c5a1e' },
+              var rzp = new Razorpay({ key: PAY.razorpayKeyId, order_id: o.id, amount: o.amount, currency: 'INR', name: 'Noor Maison by Saba', description: oid, prefill: { name: name, contact: phone }, theme: { color: '#8A6420' },
                 handler: function (resp) {
                   rzpNote.textContent = 'Confirming your payment\u2026';
                   fetch(FNBASE + '/razorpay-verify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON }, body: JSON.stringify({ razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature, receipt: oid }) })
