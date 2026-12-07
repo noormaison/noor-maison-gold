@@ -1318,46 +1318,6 @@ body{background:#FFFFFF!important}
 .rail-btn:hover{background:linear-gradient(180deg,#2b271e,#1a1712);color:#f5f1ea}
 .ord-place:active,.ord-place.ghost:active,.qty button:active,.acct-gbtn:active,.acct-btn:active,.lg-gbtn:active,.pill:active,.big-cta:active,.nb-cta:active,.pill.ghost:active,.view-btn:active,.rail-btn:active,.sm-tag.on:active,.sm-tag:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
 </style>
-<style>
-/* METALLIC GOLD (user order 2026-12-07): every flat gold on the site
-   becomes the footer's metallic family - champagne highlight at the
-   top, rich gold through the middle, deep bronze at the bottom.
-   Fills get the vertical metallic gradient; gold text gets the same
-   gradient clipped to the letters (deep-weighted on light grounds,
-   bright on dark); thin strokes/icons take the family's deep bronze. */
-.navbar,.talk-fab,.arc-btn,.offer-foot,.sb-order{background:linear-gradient(180deg,#F0DCAE 0%,#E3C078 36%,#B98A2F 74%,#96762F 100%)}
-.sm-tag.on{background:linear-gradient(180deg,#C9A24A 0%,#96762F 68%,#7C5A1E 100%);border-color:#7C5A1E}
-.goo-ball,.goo-blob,.tabgoo-ball,.tabgoo-blob{background:radial-gradient(120% 130% at 30% 20%,#F5E5BC 0%,#E3C078 34%,#B98A2F 72%,#8A6420 100%)}
-.tabbar .tab .bdg{background:linear-gradient(180deg,#E3C078,#B98A2F)}
-.disc .arr{background:linear-gradient(180deg,#F5E5BC,#E3C078 55%,#B98A2F)}
-.offer-gem{background:linear-gradient(135deg,#E3C078,#B98A2F 60%,#7C5A1E)}
-.offer-dot.on{background:linear-gradient(90deg,#E3C078,#B98A2F)}
-.ld-rule{background:linear-gradient(90deg,transparent,#B98A2F)}
-.ld-rule.r{background:linear-gradient(90deg,#B98A2F,transparent)}
-.offer-rule{background:linear-gradient(90deg,transparent,#B98A2F,transparent)}
-.prize-text .offer-rule{background:linear-gradient(90deg,transparent,#E6C87C,transparent)}
-.ld-s,.ld-word .L{background:linear-gradient(180deg,#F5E5BC 0%,#E3C078 34%,#B98A2F 68%,#7A5A18 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stage{background:radial-gradient(120% 90% at 50% 0%,#F5E5BC 0%,#ECD9AC 30%,#C8AE84 62%,#B98A2F 118%)}
-#loader{background:linear-gradient(180deg,#F0DCAE 0%,#C8AE84 58%,#A37F2C 135%)}
-.endpanel{background:linear-gradient(180deg,#E9CD8A 0%,#C8AE84 45%,#B98A2F 125%)}
-.ord-total{background:linear-gradient(180deg,#96762F 0%,#C9A24A 40%,#8A6420 74%,#6E4F14 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ord-cat,.ord-lab,.ord-f,.set-sheet .k,.set-sheet .v a,.sm-row .mt .low,.arc-eyebrow,.offer-line b,.pd-crumbs a,.ex-sub a,.foot .foot-l a,.endpanel .foot-l a,.ord-ig-link,.wish-item .wprice,.acct-h,.acct-ava-fb,.ld-by,.fa-col h4,.tabbar .tab.on .tl,.sb-talk,.pd-talk{background:linear-gradient(180deg,#8A6420 0%,#A37F2C 45%,#6E4F14 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.prize-text .offer-line b{background:linear-gradient(180deg,#FFF6DC 0%,#E6C87C 55%,#C9A24A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mq-track{background:linear-gradient(180deg,#FFF6DC 0%,#E6C87C 55%,#C9A24A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nb-cta,.pill,.big-cta,.disc,.bento .disc{color:#F5E5BC}
-.ld-sprig path{stroke:#7A5A18}
-.sm-inputrow svg{color:#7A5A18}
-.sm-inputrow input{caret-color:#7A5A18}
-.acct-ic{color:#7A5A18}
-.off-list svg{color:#B98A2F}
-.tabbar .tab.on{color:#7A5A18}
-.tabbar .tab.on svg{fill:#B98A2F}
-.acct-ava{box-shadow:0 0 0 2px #faf6ee,0 0 0 4px #B98A2F}
-.acct-f input:focus,.acct-f textarea:focus{border-color:#B98A2F}
-#ordDelInfo{color:#7A5A18}
-.acct-f{color:#7A5A18}
-.mq-seq i{color:#C9A24A}
-</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -2851,7 +2811,7 @@ body{background:#FFFFFF!important}
           .then(function (o) {
             if (!o.id) throw new Error('no order');
             loadRzp(function () {
-              var rzp = new Razorpay({ key: PAY.razorpayKeyId, order_id: o.id, amount: o.amount, currency: 'INR', name: 'Noor Maison by Saba', description: oid, prefill: { name: name, contact: phone }, theme: { color: '#8A6420' },
+              var rzp = new Razorpay({ key: PAY.razorpayKeyId, order_id: o.id, amount: o.amount, currency: 'INR', name: 'Noor Maison by Saba', description: oid, prefill: { name: name, contact: phone }, theme: { color: '#7c5a1e' },
                 handler: function (resp) {
                   rzpNote.textContent = 'Confirming your payment\u2026';
                   fetch(FNBASE + '/razorpay-verify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON }, body: JSON.stringify({ razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature, receipt: oid }) })
