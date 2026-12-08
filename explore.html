@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://noormaisonbysaba.com/explore">
 <meta property="og:image" content="https://noormaisonbysaba.com/assets-stock/tile-d2-lane.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "JewelryStore", "@id": "https://noormaisonbysaba.com/#store", "name": "Noor Maison by Saba", "url": "https://noormaisonbysaba.com/", "description": "Korean-imported, anti-tarnish jewellery and press-on nail sets in Noorkhan Bazar, Hyderabad — necklace sets, earrings, bracelets, pendants and Turkish bracelets, with free shipping on orders above ₹499.", "telephone": "+91-8686690764", "email": "noormaisonbysaba@gmail.com", "priceRange": "₹₹", "currenciesAccepted": "INR", "paymentAccepted": "UPI", "address": {"@type": "PostalAddress", "streetAddress": "22-1-809, Noorkhan Bazar", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500024", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 17.37761, "longitude": 78.48805}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Noor+Maison+by+Saba+Noorkhan+Bazar+Hyderabad", "sameAs": ["https://www.instagram.com/noormaison_by_saba"], "areaServed": ["Hyderabad", "Telangana", "India"]}, {"@type": "WebSite", "@id": "https://noormaisonbysaba.com/#website", "url": "https://noormaisonbysaba.com/", "name": "Noor Maison by Saba", "publisher": {"@id": "https://noormaisonbysaba.com/#store"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "JewelryStore", "@id": "https://noormaisonbysaba.com/#store", "name": "Noor Maison by Saba", "url": "https://noormaisonbysaba.com/", "description": "Korean-imported, anti-tarnish jewellery and press-on nail sets in Noorkhan Bazar, Hyderabad — necklace sets, earrings, bracelets, pendants and Turkish bracelets, with free shipping on orders above ₹499.", "telephone": "+91-8686690764", "email": "noormaisonbysaba@gmail.com", "priceRange": "₹₹", "currenciesAccepted": "INR", "paymentAccepted": "UPI, Credit Card, Debit Card, Net Banking", "address": {"@type": "PostalAddress", "streetAddress": "22-1-809, Noorkhan Bazar", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500024", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 17.37761, "longitude": 78.48805}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Noor+Maison+by+Saba+Noorkhan+Bazar+Hyderabad", "sameAs": ["https://www.instagram.com/noormaison_by_saba"], "areaServed": ["Hyderabad", "Telangana", "India"]}, {"@type": "WebSite", "@id": "https://noormaisonbysaba.com/#website", "url": "https://noormaisonbysaba.com/", "name": "Noor Maison by Saba", "publisher": {"@id": "https://noormaisonbysaba.com/#store"}}]}</script>
 <!-- /nm-seo -->
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/CormorantGaramond-500-italic.woff2) format('woff2')}
@@ -407,7 +407,7 @@
    While upiId is empty (today) nothing changes for customers: Saba
    confirms first, payment by UPI after. The same block sits in
    index / explore / product — fill all three identically. */
-window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML78', prices: {} };
+window.NM_PAY = { upiId: '', upiName: '', razorpayKeyId: 'rzp_live_U9UfRlJm13aM56', prices: {} };
 </script>
 <script>
   /* DELIVERY ZONES (2026-12-04): distance-based delivery charge by PIN
@@ -1095,7 +1095,7 @@ html body{padding-bottom:0}
       <label class="ord-f">Note (optional)<input id="fNote" type="text" placeholder="Anything Saba should know"></label>
       <p class="ord-err" id="ordErr" hidden></p>
       <button type="button" class="ord-place" id="ordPlace">Place Order</button>
-      <p class="ord-fine">Saba will confirm your order first. Payment is by UPI after confirmation &mdash; please keep your Order ID ready.</p>
+      <p class="ord-fine">Pay securely online through Razorpay &mdash; UPI, cards and netbanking. Please keep your Order ID ready.</p>
     </div>
     <div id="ordDone" hidden>
       <h3>Order placed</h3>
@@ -1367,7 +1367,7 @@ html body{padding-bottom:0}
   /* payment readiness: price() stays 0 until Saba's price list is
      filled into NM_PAY, and every payment surface stays hidden
      while it is 0 / upiId is empty — see the config above */
-  var PAY = window.NM_PAY || { upiId: '', upiName: '', razorpayKeyId: 'rzp_test_U83MZ7j0aTML78', prices: {} };
+  var PAY = window.NM_PAY || { upiId: '', upiName: '', razorpayKeyId: 'rzp_live_U9UfRlJm13aM56', prices: {} };
   /* Razorpay (2026-12-04): Checkout opens only when a Key ID is
      filled in NM_PAY AND the edge functions hold the secret. The
      Key Secret never ships in page code — verification happens in
@@ -1492,12 +1492,14 @@ html body{padding-bottom:0}
       updTotal();
       document.getElementById('ordForm').hidden = false;
       document.getElementById('ordDone').hidden = true;
+      var __pb2 = document.getElementById('ordPlace'); if(__pb2){ __pb2.disabled = false; __pb2.textContent = 'Place Order'; }
       sheet.classList.add('open');
     });
   });
   document.getElementById('qMinus').addEventListener('click', function(){ if(qty > 1){ qty--; qVal.textContent = qty; updTotal(); } });
   document.getElementById('qPlus').addEventListener('click', function(){ if(qty < 9){ qty++; qVal.textContent = qty; updTotal(); } });
   document.getElementById('ordPlace').addEventListener('click', function(){
+    var __pb = document.getElementById('ordPlace'); if(__pb.disabled) return; __pb.disabled = true; __pb.textContent = 'Placing your order\u2026';
     var name = document.getElementById('fName').value.trim();
     var phone = document.getElementById('fPhone').value.replace(/\D/g, '');
     var addr = document.getElementById('fAddr').value.trim();
@@ -1508,7 +1510,7 @@ html body{padding-bottom:0}
     else if(phone.length !== 10) msg = 'Please write a 10-digit phone number.';
     else if(addr.length < 12) msg = 'Please write your full address.';
     else if(!/^[1-9][0-9]{5}$/.test(pin)) msg = 'Please write your 6-digit PIN code.';
-    if(msg){ err.textContent = msg; err.hidden = false; return; }
+    if(msg){ err.textContent = msg; err.hidden = false; __pb.disabled = false; __pb.textContent = 'Place Order'; return; }
     err.hidden = true;
     var oid = 'NM-' + Date.now().toString(36).toUpperCase().slice(-6);
     var sub = price() * qty;
