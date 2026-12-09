@@ -800,7 +800,6 @@ html body{padding-bottom:0}
 .pdp-assure{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pdp-assure .pdp-tile{text-align:center}
 .pdp-assure .pdp-tile span{font-size:13.5px;line-height:1.5}
-.pdp-bar-price{flex:0 0 auto;align-self:center;font-size:18px;font-weight:800;color:#3a2a12;white-space:nowrap}
 .pdp-add{flex:1;padding:12px 0;border:none;border-radius:999px;font-family:'Manrope',sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:#3a2a12;background:linear-gradient(180deg,#ffffff,#f2e8d0);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.28);cursor:pointer}
 .pdp-add:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
 .pdp-add[disabled]{opacity:.55;cursor:not-allowed}
@@ -1100,14 +1099,14 @@ html body{padding-bottom:0}
   </footer>
 </div>
 
-<!-- Sticky bottom bar (PDP Tanishq layout, 2026-12-09): piece
-     price, Add to Bag (the nm_bag bag) and Order Now. Order Now is
-     the same #pdOrder button as always — the product script stamps
-     its data-order and the order script opens the usual sheet.
-     Talk to Saba lives in the buy column and the menu now. -->
+<!-- Sticky bottom bar (PDP Tanishq layout, 2026-12-09): Add to Bag
+     (the nm_bag bag) and Order Now only — no price in the bar (user
+     ruling, 2026-12-09). Order Now is the same #pdOrder button as
+     always — the product script stamps its data-order and the order
+     script opens the usual sheet. Talk to Saba lives in the buy
+     column and the menu now. -->
 <div class="sticky-bar">
   <div class="sticky-in">
-    <span class="pdp-bar-price" id="pdpBarPrice"></span>
     <button type="button" class="pdp-add" id="pdpAddBar">Add to Bag</button>
     <button type="button" class="sb-order" id="pdOrder">Order Now</button>
   </div>
@@ -2877,16 +2876,15 @@ document.addEventListener('DOMContentLoaded', function(){
 
   /* ---------- price watch ----------
      Prices land with the live layer, after this script runs, so
-     poll NM_PAY for a while: fill the sticky-bar price and the
-     "Incl. of all taxes" line when the price arrives, refresh a
-     shown PIN result (free shipping depends on the price), and
-     mirror the Order button's out-of-stock state onto Add to Bag. */
-  var barPrice = document.getElementById('pdpBarPrice'), tax = document.getElementById('pdpTax');
+     poll NM_PAY for a while: show the "Incl. of all taxes" line
+     when the price arrives, refresh a shown PIN result (free
+     shipping depends on the price), and mirror the Order button's
+     out-of-stock state onto Add to Bag. */
+  var tax = document.getElementById('pdpTax');
   var addBtns = [document.getElementById('pdpAddBar'), document.getElementById('pdpAddDesk')].filter(Boolean);
   function syncPrice(){
     var p = curPrice();
     if(p){
-      if(barPrice) barPrice.textContent = inr(p);
       if(tax) tax.hidden = false;
       if(lastZone) showPinResult();
     }
