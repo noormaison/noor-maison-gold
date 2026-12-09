@@ -6,12 +6,12 @@
 <title>Piece — Noor Maison by Saba</title>
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- nm-seo -->
-<meta name="description" content="Buy this piece from Noor Maison by Saba — Korean-imported, anti-tarnish jewellery from Noorkhan Bazar, Hyderabad. Order on the website and pay by UPI after Saba confirms.">
+<meta name="description" content="Buy this piece from Noor Maison by Saba — Korean-imported, anti-tarnish jewellery from Noorkhan Bazar, Hyderabad. Order on the website and pay securely online.">
 <link rel="canonical" id="nmCanon" href="https://noormaisonbysaba.com/product"><script>/* Per-piece canonical (GSC fix, 2026-12-07): this one template serves every piece at ?p=<id>, so the canonical must point at the piece's own URL. Set it synchronously in the head, before anything loads - the old static tag pointed every piece at bare /product, which is why Google discarded it and chose its own. */(function(){var p=new URLSearchParams(location.search).get("p");if(p){document.getElementById("nmCanon").href="https://noormaisonbysaba.com/product?p="+encodeURIComponent(p);}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Noor Maison by Saba">
 <meta property="og:title" content="Noor Maison by Saba — Jewellery in Hyderabad">
-<meta property="og:description" content="Buy this piece from Noor Maison by Saba — Korean-imported, anti-tarnish jewellery from Noorkhan Bazar, Hyderabad. Order on the website and pay by UPI after Saba confirms.">
+<meta property="og:description" content="Buy this piece from Noor Maison by Saba — Korean-imported, anti-tarnish jewellery from Noorkhan Bazar, Hyderabad. Order on the website and pay securely online.">
 <meta property="og:url" content="https://noormaisonbysaba.com/product">
 <meta property="og:image" content="https://noormaisonbysaba.com/assets-stock/tile-d2-lane.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -780,6 +780,32 @@ html body{padding-bottom:0}
 .sb-order{box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(163,127,44,.55)}
 .ord-place:active,.ord-place.ghost:active,.qty button:active,.acct-gbtn:active,.acct-btn:active,.lg-gbtn:active,.pd-orderbtn:active,.gal-nav:active,.sb-order:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
 </style>
+<style>
+/* PDP TANISHQ LAYOUT (experiment, 2026-12-09) */
+.pdp-tax{margin-top:6px;font-size:12.5px;color:var(--muted,#6d5836)}
+.pdp-meta{margin-top:2px;font-size:13px;color:var(--muted,#6d5836)}
+@media(max-width:1023px){.pd-price{font-size:32px}}
+.pdp-pin-row{display:flex;gap:8px;margin-top:4px}
+.pdp-pin-row input{flex:1;min-width:0;padding:11px 12px;border:1px solid rgba(58,42,18,.3);border-radius:10px;font:inherit;font-size:15px;background:#fffdf6;color:#3a2a12}
+.pdp-pin-row button{padding:11px 18px;border:none;border-radius:10px;font:inherit;font-weight:700;font-size:14.5px;color:#3a2a12;background:linear-gradient(180deg,#ffffff,#f2e8d0);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.28);cursor:pointer}
+.pdp-pin-row button:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
+.pdp-pin-res{margin-top:8px;font-size:14px;font-weight:600;color:#3a2a12}
+.pdp-pin-res.err{font-weight:500;color:#a33b2e}
+.pdp-offers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pdp-offer{border:1px solid rgba(124,90,30,.35);border-radius:12px;padding:10px 8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.45;color:#5c421e;background:rgba(255,253,246,.7)}
+.pdp-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pdp-tile{border:1px solid rgba(58,42,18,.16);border-radius:12px;padding:10px 12px;background:rgba(255,253,246,.7)}
+.pdp-tile b{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#6d5836);margin-bottom:3px}
+.pdp-tile span{font-size:15px;font-weight:600;color:#3a2a12}
+.pdp-assure{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pdp-assure .pdp-tile{text-align:center}
+.pdp-assure .pdp-tile span{font-size:13.5px;line-height:1.5}
+.pdp-bar-price{flex:0 0 auto;align-self:center;font-size:18px;font-weight:800;color:#3a2a12;white-space:nowrap}
+.pdp-add{flex:1;padding:12px 0;border:none;border-radius:999px;font-family:'Manrope',sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:#3a2a12;background:linear-gradient(180deg,#ffffff,#f2e8d0);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003,0 1px 2px #0006,0 8px 24px -6px rgba(58,42,18,.28);cursor:pointer}
+.pdp-add:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
+.pdp-add[disabled]{opacity:.55;cursor:not-allowed}
+.pdp-add-desk{min-height:52px;border-radius:14px;letter-spacing:.04em;text-transform:none;font-size:16px}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -965,62 +991,76 @@ html body{padding-bottom:0}
         <span class="pd-mrp" id="pdMrp"></span>
         <span class="pd-off" id="pdOff"></span>
       </div>
-      <p class="pd-fine">Saba confirms every order herself, and payment is by UPI after she confirms.</p>
+      <p class="pdp-tax" id="pdpTax" hidden>Incl. of all taxes</p>
+      <p class="pdp-meta" id="pdpMeta"></p>
+      <p class="pd-fine">Pay securely online through Razorpay — UPI, cards and netbanking.</p>
     </div>
 
-    <!-- 4 · OFFERS (the standing Noor Maison offers) -->
+    <!-- 4 · PIN CHECK (PDP Tanishq layout, 2026-12-09): delivery
+         charge + days for the customer's PIN, worked out by the PDP
+         script from the same pincodes.json zones the order sheet
+         uses; the dataset loads on the first Check, never before. -->
+    <div class="pd-block pdp-pin">
+      <h2>Delivery</h2>
+      <div class="pdp-pin-row">
+        <input id="pdpPin" type="tel" inputmode="numeric" maxlength="6" placeholder="Enter your PIN code" aria-label="PIN code">
+        <button type="button" id="pdpPinBtn">Check</button>
+      </div>
+      <p class="pdp-pin-res" id="pdpPinRes" hidden></p>
+    </div>
+
+    <!-- 5 · OFFERS STRIP (PDP Tanishq layout, 2026-12-09): the three
+         standing offers as cards. The gift stays a surprise — its
+         contents are never described. -->
     <div class="pd-block">
       <h2>Offers</h2>
-      <ul class="off-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4L11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Free shipping on orders above &#8377;499</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4L11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Free mirror on orders above &#8377;999</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4L11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Surprise gift on orders above &#8377;1,499</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4L11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Korean imported</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4L11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Anti-tarnish</span></li>
-      </ul>
+      <div class="pdp-offers">
+        <div class="pdp-offer">Free shipping above &#8377;499</div>
+        <div class="pdp-offer">Free mirror above &#8377;999</div>
+        <div class="pdp-offer">Surprise gift above &#8377;1,499</div>
+      </div>
     </div>
 
-    <!-- 5 · DELIVERY. No dates, no promises — Saba sends after she
-         confirms, and that is all we say. -->
-    <div class="pd-block">
-      <h2>Delivery</h2>
-      <ul class="off-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h12v9h-12z"/><path d="M14.5 10h3.6l3 3v2.5h-6.6"/><circle cx="6.5" cy="17.6" r="1.7"/><circle cx="17.5" cy="17.6" r="1.7"/></svg><span>Free delivery on orders above &#8377;499</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8L12 4l8.5 4v8L12 20l-8.5-4z"/><path d="M3.5 8L12 12l8.5-4"/><path d="M12 12v8"/></svg><span>Saba packs and sends your order after she confirms it.</span></li>
-      </ul>
-    </div>
-
-    <!-- desktop buy buttons: same actions as the phone sticky bar
-         (Talk = her Instagram DM; Order carries id=pdOrderDesk and is
+    <!-- desktop buy buttons (Talk = her Instagram DM; Add to Bag
+         fills the nm_bag bag; Order Now carries id=pdOrderDesk and is
          stamped with data-order by the product script, exactly like
          pdOrder; the sticky bar itself hides on desktop) -->
     <div class="pd-buyacts">
       <a class="pd-talk" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a>
-      <button type="button" class="pd-orderbtn" id="pdOrderDesk">Order</button>
+      <button type="button" class="pdp-add pdp-add-desk" id="pdpAddDesk">Add to Bag</button>
+      <button type="button" class="pd-orderbtn" id="pdOrderDesk">Order Now</button>
     </div>
     </div><!-- /pd-buycol -->
     </div><!-- /pd-grid -->
 
-    <!-- 6 · SPECIFICATIONS: rows are built by the product script from
-         known facts only (type, import, anti-tarnish, plus stones/finish
-         where the design records actually state them). -->
+    <!-- 6 · JEWELLERY DETAILS (PDP Tanishq layout, 2026-12-09):
+         tiles filled by the PDP script from verified facts only
+         (category/collection, anti-tarnish, Korean imported). The old
+         spec table stays, hidden, because the product script still
+         writes its rows into #specBody. -->
     <div class="pd-block">
-      <h2>Specifications</h2>
-      <table class="spec-t"><tbody id="specBody"></tbody></table>
+      <h2>Jewellery Details</h2>
+      <div class="pdp-details" id="pdpDetails"></div>
+      <table hidden><tbody id="specBody"></tbody></table>
     </div>
 
-    <!-- 7 · DESCRIPTION: one short truthful paragraph per product,
-         from the PRODUCTS data (design records), nothing invented. -->
+    <!-- 7 · ADDITIONAL DETAILS: the piece's description text from
+         the PRODUCTS data (design records), nothing invented. -->
     <div class="pd-block">
-      <h2>Description</h2>
+      <h2>Additional Details</h2>
       <p class="pd-desc" id="pdDesc"></p>
     </div>
 
-    <!-- 8 · RATINGS & REVIEWS: honest empty state only. No stars, no
-         counts, no written reviews exist yet — never fabricate them. -->
+    <!-- 8 · ASSURANCE (PDP Tanishq layout, 2026-12-09): the four
+         standing assurances, word for word. -->
     <div class="pd-block">
-      <h2>Ratings &amp; Reviews</h2>
-      <p class="pd-rev-empty">No reviews yet.</p>
+      <h2>Our Assurance</h2>
+      <div class="pdp-assure">
+        <div class="pdp-tile"><span>Anti-Tarnish Finish</span></div>
+        <div class="pdp-tile"><span>Free Shipping over &#8377;499</span></div>
+        <div class="pdp-tile"><span>Secure Payments via Razorpay</span></div>
+        <div class="pdp-tile"><span>Hyderabad Store &mdash; 22-1-809 Noorkhan Bazar, Hyderabad 500024</span></div>
+      </div>
     </div>
 
     <!-- 9 · SIMILAR PRODUCTS: same category first, built by the script -->
@@ -1060,18 +1100,16 @@ html body{padding-bottom:0}
   </footer>
 </div>
 
-<!-- Sticky bottom bar (Flipkart signature): TALK TO SABA is exactly the
-     old FAB's action (her Instagram DM link, new tab); ORDER carries
-     id=pdOrder so the product script can stamp its data-order and the
-     order script opens the usual sheet. The FAB itself is gone — this
-     bar replaces it, and it also replaces the phone tab bar here. -->
+<!-- Sticky bottom bar (PDP Tanishq layout, 2026-12-09): piece
+     price, Add to Bag (the nm_bag bag) and Order Now. Order Now is
+     the same #pdOrder button as always — the product script stamps
+     its data-order and the order script opens the usual sheet.
+     Talk to Saba lives in the buy column and the menu now. -->
 <div class="sticky-bar">
   <div class="sticky-in">
-    <a class="sb-talk" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener" aria-label="Talk to Saba on Instagram">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a8 8 0 01-8 8H4l2.3-2.9A8 8 0 1121 12z"/></svg>
-      <span>Talk to Saba</span>
-    </a>
-    <button type="button" class="sb-order" id="pdOrder">Order</button>
+    <span class="pdp-bar-price" id="pdpBarPrice"></span>
+    <button type="button" class="pdp-add" id="pdpAddBar">Add to Bag</button>
+    <button type="button" class="sb-order" id="pdOrder">Order Now</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2687,14 +2725,206 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script>
-/* Header bag wiring (2026-12-05): badge mirrors the saved-orders count; tap opens Your Orders. */
+/* Header bag wiring (2026-12-05): tap opens Your Orders. Badge
+   count changed 2026-12-09 (PDP Tanishq layout): it now mirrors the
+   nm_bag bag (total quantity), not the saved-orders count. */
 (function(){
   var b = document.getElementById('hdBagBtn') || document.getElementById('cartBtn');
   var d = document.getElementById('hdBagBdg');
-  function paint(){ try { var n = JSON.parse(localStorage.getItem('nm_orders') || '[]').length; if(d){ d.textContent = n; d.hidden = !n; } } catch(e){} }
+  function paint(){ try { var n = 0; JSON.parse(localStorage.getItem('nm_bag') || '[]').forEach(function(i){ n += i.qty || 0; }); if(d){ d.textContent = n; d.hidden = !n; } } catch(e){} }
   if(b && b.id === 'hdBagBtn') b.addEventListener('click', function(){ if(window.__openOrders) window.__openOrders(); });
   paint(); setInterval(paint, 1500);
 })();
 </script>
+<script>
+/* PDP Tanishq layout wiring (2026-12-09): breadcrumb, the code +
+   category meta line, the PIN delivery check, the details tiles,
+   the sticky-bar price and the nm_bag bag. It reads the same
+   sources the product script uses — the piece's hidden record,
+   NM_PAY.prices and NM_DELIVERY — and changes nothing about
+   ordering or payments. */
+(function(){
+  var id = new URLSearchParams(location.search).get('p');
+  var rec = id ? document.getElementById(id) : null;
+  if(!rec) return; /* a database-only piece reloads via the boot
+     bootstrap first; this runs again on the reloaded page */
+  var name = rec.querySelector('h3').textContent;
+  var cat = rec.querySelector('.meta p').textContent;
+  function inr(n){ return '\u20B9' + Number(n).toLocaleString('en-IN'); }
+  function curPrice(){
+    var v = (window.NM_PAY && window.NM_PAY.prices && window.NM_PAY.prices[id]);
+    if(v == null) return 0;
+    return (typeof v === 'object') ? (v.price || 0) : v;
+  }
+
+  /* breadcrumb: Home / Explore / this piece */
+  var crumbs = document.getElementById('pdCrumbs');
+  if(crumbs){
+    crumbs.innerHTML = '<a href="index.html">Home</a><span class="sep">\u203A</span>' +
+      '<a href="explore.html">Explore</a><span class="sep">\u203A</span>' +
+      '<span class="here"></span>';
+    crumbs.querySelector('.here').textContent = name;
+  }
+
+  /* meta line under the price: the piece code + its category */
+  var meta = document.getElementById('pdpMeta');
+  if(meta) meta.textContent = 'Code: ' + id + ' \u00B7 ' + cat;
+
+  /* jewellery details tiles — verified facts only. A category like
+     "Gold Plated · Necklace Set" splits into Collection + Category;
+     the per-piece finish/stones data is never used here. */
+  var det = document.getElementById('pdpDetails');
+  if(det){
+    var tiles = [];
+    var ci = cat.indexOf('\u00B7');
+    if(ci > -1){
+      tiles.push(['Category', cat.slice(ci + 1).trim()]);
+      tiles.push(['Collection', cat.slice(0, ci).trim()]);
+    } else {
+      tiles.push(['Category', cat]);
+    }
+    tiles.push(['Finish', 'Anti-tarnish']);
+    tiles.push(['Origin', 'Korean imported']);
+    det.innerHTML = tiles.map(function(){ return '<div class="pdp-tile"><b></b><span></span></div>'; }).join('');
+    Array.prototype.forEach.call(det.children, function(el, i){
+      el.querySelector('b').textContent = tiles[i][0];
+      el.querySelector('span').textContent = tiles[i][1];
+    });
+  }
+
+  /* ---------- PIN delivery check ----------
+     Same dataset (pincodes.json) and the same zone rules as the
+     order module: Hyderabad districts or within 30 km; then
+     Telangana/AP or within 350 km; then within 900 km; else Rest
+     of India. Charges and ETAs come from NM_DELIVERY, and delivery
+     is free when the piece price reaches its freeAbove — the same
+     rule the order sheet applies. The dataset loads lazily on the
+     first Check, never at page load. (The order module's own
+     resolver is private to its closure, so the rules are restated
+     here against the same dataset and config.) */
+  var DELC = window.NM_DELIVERY || { freeAbove: 499, zones: [ { name: 'Hyderabad', eta: '1\u20132 days', charge: 39 }, { name: 'Telangana & Andhra Pradesh', eta: '2\u20134 days', charge: 49 }, { name: 'Nearby states', eta: '3\u20135 days', charge: 55 }, { name: 'Rest of India', eta: '6\u20137 days', charge: 59 } ] };
+  var SHOP_LL = [17.37761, 78.48805]; /* Noorkhan Bazar, Hyderabad */
+  var pinDB = null, pinPrefix = null, pinBusy = false, lastZone = null;
+  function havKm(lat, lng){ var p = Math.PI / 180; var a = Math.sin((lat - SHOP_LL[0]) * p / 2), b = Math.sin((lng - SHOP_LL[1]) * p / 2); var h = a * a + Math.cos(SHOP_LL[0] * p) * Math.cos(lat * p) * b * b; return 2 * 6371 * Math.asin(Math.sqrt(h)); }
+  function zoneIdx(lat, lng, district, state){
+    var d = (district || '').toLowerCase().replace(/[^a-z]/g, '');
+    if(d === 'hyderabad' || d === 'rangareddy' || d === 'medchal' || d === 'medchalmalkajgiri') return 0;
+    var km = (lat != null && lat !== 0) ? havKm(lat, lng) : null;
+    if(km != null && km <= 30) return 0;
+    if(state === 'Telangana' || state === 'Andhra Pradesh') return 1;
+    if(km != null && km <= 350) return 1;
+    if(km != null && km <= 900) return 2;
+    return 3;
+  }
+  var pinInput = document.getElementById('pdpPin'), pinBtn = document.getElementById('pdpPinBtn'), pinRes = document.getElementById('pdpPinRes');
+  function showPinResult(){
+    if(!pinRes || !lastZone) return;
+    var z = DELC.zones[lastZone.idx];
+    var p = curPrice();
+    var del = (p && p >= DELC.freeAbove) ? 0 : z.charge;
+    pinRes.textContent = (lastZone.place ? lastZone.place + ' \u00B7 ' : '') + 'Delivery ' + (del > 0 ? inr(del) : 'FREE') + ' \u00B7 reaches in ' + z.eta;
+    pinRes.classList.remove('err');
+    pinRes.hidden = false;
+  }
+  function resolvePdpPin(pin){
+    if(pinDB && pinPrefix){
+      var v = pinDB[pin];
+      if(v){ lastZone = { idx: zoneIdx(v[0] || null, v[1], v[2], v[3]), place: v[2] + ', ' + v[3] }; showPinResult(); return; }
+      var e = pinPrefix[pin.slice(0, 3)];
+      if(e){ lastZone = { idx: zoneIdx(e[0] / e[2], e[1] / e[2], '', e[3]), place: e[3] }; showPinResult(); return; }
+    }
+    /* not in the dataset: the order module's fallback — the India
+       PIN API, then the Rest of India zone */
+    fetch('https://api.dharun.dev/v1/pincode/' + pin).then(function(r){ return r.json(); }).then(function(j){
+      var d = j && j.data; if(!d) throw 0;
+      var offs = (d.offices || []).filter(function(o){ return o.latitude; });
+      var off = offs[0] || {};
+      lastZone = { idx: zoneIdx(off.latitude || null, off.longitude || null, d.district, d.state), place: ((d.district || '') + ', ' + (d.state || '')).replace(/^, |, $/g, '') };
+      showPinResult();
+    }).catch(function(){ lastZone = { idx: 3, place: '' }; showPinResult(); });
+  }
+  function loadPdpPins(cb){
+    if(pinDB){ cb(); return; }
+    if(pinBusy) return; /* a load is already running; its callback
+       resolves the PIN that started it */
+    pinBusy = true;
+    fetch('pincodes.json').then(function(r){ return r.json(); }).then(function(j){
+      pinDB = j; pinPrefix = {};
+      Object.keys(j).forEach(function(k){
+        var v = j[k]; if(!v[0]) return;
+        var p = k.slice(0, 3), e = pinPrefix[p] || (pinPrefix[p] = [0, 0, 0, v[3]]);
+        e[0] += v[0]; e[1] += v[1]; e[2]++;
+      });
+      pinBusy = false; cb();
+    }).catch(function(){ pinBusy = false; pinDB = {}; pinPrefix = {}; cb(); });
+  }
+  if(pinBtn && pinInput && pinRes){
+    pinBtn.addEventListener('click', function(){
+      var pin = pinInput.value.replace(/\D/g, '');
+      if(!/^[1-9][0-9]{5}$/.test(pin)){
+        lastZone = null;
+        pinRes.textContent = 'Please enter a valid 6-digit PIN';
+        pinRes.classList.add('err');
+        pinRes.hidden = false;
+        return;
+      }
+      pinRes.textContent = 'Checking\u2026';
+      pinRes.classList.remove('err');
+      pinRes.hidden = false;
+      loadPdpPins(function(){ resolvePdpPin(pin); });
+    });
+  }
+
+  /* ---------- price watch ----------
+     Prices land with the live layer, after this script runs, so
+     poll NM_PAY for a while: fill the sticky-bar price and the
+     "Incl. of all taxes" line when the price arrives, refresh a
+     shown PIN result (free shipping depends on the price), and
+     mirror the Order button's out-of-stock state onto Add to Bag. */
+  var barPrice = document.getElementById('pdpBarPrice'), tax = document.getElementById('pdpTax');
+  var addBtns = [document.getElementById('pdpAddBar'), document.getElementById('pdpAddDesk')].filter(Boolean);
+  function syncPrice(){
+    var p = curPrice();
+    if(p){
+      if(barPrice) barPrice.textContent = inr(p);
+      if(tax) tax.hidden = false;
+      if(lastZone) showPinResult();
+    }
+    var ob = document.getElementById('pdOrder');
+    var oos = !!(ob && ob.disabled);
+    addBtns.forEach(function(b){ b.disabled = oos; });
+  }
+  syncPrice();
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++; syncPrice();
+    if(tries > 24) clearInterval(iv);
+  }, 500);
+
+  /* ---------- the bag (localStorage nm_bag: [{id, qty}]) ---------- */
+  function bag(){ try { return JSON.parse(localStorage.getItem('nm_bag') || '[]'); } catch(e){ return []; } }
+  function paintBadge(){
+    var d = document.getElementById('hdBagBdg'); if(!d) return;
+    var n = 0; bag().forEach(function(i){ n += i.qty || 0; });
+    d.textContent = n; d.hidden = !n;
+  }
+  paintBadge();
+  addBtns.forEach(function(btn){
+    var timer = null;
+    btn.addEventListener('click', function(){
+      if(btn.disabled) return;
+      var all = bag(), hit = null;
+      all.forEach(function(i){ if(i.id === id) hit = i; });
+      if(hit) hit.qty = (hit.qty || 0) + 1; else all.push({ id: id, qty: 1 });
+      try { localStorage.setItem('nm_bag', JSON.stringify(all)); } catch(e){}
+      paintBadge();
+      btn.textContent = 'Added \u2713';
+      clearTimeout(timer);
+      timer = setTimeout(function(){ btn.textContent = 'Add to Bag'; }, 1500);
+    });
+  });
+})();
+</script>
 </body>
+
 </html>
