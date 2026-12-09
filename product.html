@@ -406,11 +406,7 @@
      Noor gold skin, not Flipkart blue. On phone the grid wrappers use
      display:contents, so the page flows exactly as before and the
      sticky Talk/Order bar stays. */
-  .pd-crumbs{display:flex;align-items:center;gap:7px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:12.5px;color:var(--muted,#6d5836);padding:2px 2px 10px;white-space:nowrap}
-  .pd-crumbs::-webkit-scrollbar{display:none}
-  .pd-crumbs a{color:#8a6420;text-decoration:none;font-weight:600}
-  .pd-crumbs .sep{opacity:.55}
-  .pd-crumbs .here{color:var(--ink,#3a2a12);font-weight:700;overflow:hidden;text-overflow:ellipsis}
+  /* .pd-crumbs rules removed 2026-12-09 with the breadcrumb element */
   /* wrappers are transparent on phone: children flow as before */
   .pd-grid,.pd-galcol,.pd-buycol{display:contents}
   .gal-thumbs{display:none}
@@ -950,9 +946,9 @@ html body{padding-bottom:0}
          then the product video(s). Heart = wishlist (localStorage
          nm_wishlist, this device only); share uses the system share sheet
          with a copy-link fallback. -->
-    <!-- 0 · BREADCRUMB (Flipkart rebuild, 2026-11-27): Home / Explore /
-         category / this piece — filled by the product script. -->
-    <nav class="pd-crumbs" id="pdCrumbs" aria-label="Breadcrumb"></nav>
+    <!-- Breadcrumb removed 2026-12-09 (user ruling: the Home / Explore /
+         category / piece row should not appear on the product page).
+         The two script fills went with it — no #pdCrumbs anywhere now. -->
 
     <!-- Flipkart rebuild: on desktop the gallery and the buy column sit
          side by side in .pd-grid; on phone the wrappers use
@@ -1441,12 +1437,7 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
   /* the desktop buy-column Order button mirrors the sticky one */
   document.getElementById('pdOrderDesk').setAttribute('data-order', id);
 
-  /* breadcrumb (Flipkart rebuild): Home / Explore / category / piece */
-  document.getElementById('pdCrumbs').innerHTML =
-    '<a href="./">Home</a><span class="sep">\u203A</span>' +
-    '<a href="explore">Explore</a><span class="sep">\u203A</span>' +
-    '<span>' + cat + '</span><span class="sep">\u203A</span>' +
-    '<span class="here">' + name + '</span>';
+  /* (breadcrumb fill removed 2026-12-09 with the #pdCrumbs element) */
 
   /* out of stock (home card says so): disable BOTH Order buttons
      so the piece cannot be ordered from its page either */
@@ -2756,14 +2747,7 @@ document.addEventListener('DOMContentLoaded', function(){
     return (typeof v === 'object') ? (v.price || 0) : v;
   }
 
-  /* breadcrumb: Home / Explore / this piece */
-  var crumbs = document.getElementById('pdCrumbs');
-  if(crumbs){
-    crumbs.innerHTML = '<a href="index.html">Home</a><span class="sep">\u203A</span>' +
-      '<a href="explore.html">Explore</a><span class="sep">\u203A</span>' +
-      '<span class="here"></span>';
-    crumbs.querySelector('.here').textContent = name;
-  }
+  /* (breadcrumb rewrite removed 2026-12-09 with the #pdCrumbs element) */
 
   /* meta line under the price: the piece code + its category */
   var meta = document.getElementById('pdpMeta');
