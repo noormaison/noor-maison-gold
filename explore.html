@@ -881,7 +881,7 @@ html body{padding-bottom:0}
 
 <main>
   <section class="site-sec" id="catalogue">
-    <div class="sec-head rv"><h1 class="sec-title">Explore the Catalogue</h1><span class="sec-note">49 pieces</span></div>
+    <div class="sec-head rv"><h1 class="sec-title">Explore the Catalogue</h1></div>
     <!-- the intro paragraph that sat here was removed on the user's
          order (2026-11-27: filler instruction text under the heading).
          This line stays ONLY as the category filter's notice ("You are
@@ -2133,8 +2133,7 @@ html body{padding-bottom:0}
     if (!box) return;
     if (!USER) {
       if (!DONE && sess()) { box.innerHTML = '<p class="acct-note">Checking your sign-in&hellip;</p>'; return; }
-      box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>'
-        + '<p class="acct-one">Sign in to order faster &mdash; your details stay in one place.</p>';
+      box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>';
       var agEl = document.getElementById('acctGoogle'); if (agEl) agEl.addEventListener('click', signIn);
       return;
     }
