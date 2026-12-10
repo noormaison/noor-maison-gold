@@ -1254,8 +1254,10 @@ html body{padding-bottom:0}
   function prefill(){
     if (!USER) return;
     var md = USER.user_metadata || {};
-    var vals = { fName: md.full_name || md.name || '', fPhone: (PROFILE && PROFILE.phone) || '', fAddr: (PROFILE && PROFILE.address) || '' };
-    for (var id in vals) { var el = document.getElementById(id); if (el && !el.value && vals[id]) el.value = vals[id]; }
+    var addr = (PROFILE && PROFILE.address) || '';
+    var pinM = addr.match(/\b([1-9][0-9]{5})\s*$/);
+    var vals = { fName: md.full_name || md.name || '', fPhone: (PROFILE && PROFILE.phone) || '', fAddr: addr, fPin: pinM ? pinM[1] : '' };
+    for (var id in vals) { var el = document.getElementById(id); if (el && !el.value && vals[id]) { el.value = vals[id]; if (id === 'fPin') el.dispatchEvent(new Event('input', { bubbles: true })); } }
   }
   /* Orders placed while signed in are linked to the account in the
      database (orders.user_id); guests' orders are unchanged. */
@@ -1263,7 +1265,20 @@ html body{padding-bottom:0}
     var _post = window.NM_LIVE_POST;
     window.NM_LIVE_POST = function(o){ if (USER) { o.user_id = USER.id; } return _post(o); };
   }
-  window.NM_AUTH = { user: function(){ return USER; }, signIn: signIn, signOut: signOut };
+  window.NM_AUTH = { user: function(){ return USER; }, signIn: signIn, signOut: signOut, prefill: prefill,
+    /* First signed-in order saves phone/address/PIN to the profile so
+       the next order prefills (owner order 2026-12-10). */
+    saveFromOrder: function(phone, addr, pin){
+      if (!USER) return;
+      var full = addr + (pin && addr.indexOf(pin) === -1 ? ' ' + pin : '');
+      if (PROFILE && PROFILE.phone === phone && PROFILE.address === full) return;
+      ensure().then(function(s){
+        if (!s) return;
+        var h = { 'apikey': KEY, 'Authorization': 'Bearer ' + s.access_token, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' };
+        fetch(BASE + '/rest/v1/profiles', { method: 'POST', headers: h, body: JSON.stringify({ id: USER.id, phone: phone || null, address: full || null, updated_at: new Date().toISOString() }) })
+          .then(function(r){ if (r.ok) PROFILE = { phone: phone || null, address: full || null }; }).catch(function(){});
+      });
+    } };
   render();
   ensure().then(function(s){
     if (!s) { DONE = true; render(); return null; }
@@ -1383,6 +1398,27 @@ html body{padding-bottom:0}
   function paint(){ try { var n = JSON.parse(localStorage.getItem('nm_orders') || '[]').length; if(d){ d.textContent = n; d.hidden = !n; } } catch(e){} }
   if(b && b.id === 'hdBagBtn') b.addEventListener('click', function(){ if(window.__openOrders) window.__openOrders(); });
   paint(); setInterval(paint, 1500);
+})();
+</script>
+
+<script>
+/* Checkout prefill hooks (2026-12-10): re-run account prefill when the
+   order sheet opens, and save details to the profile after an order. */
+(function(){
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('[data-order]')) {
+      setTimeout(function(){ if (window.NM_AUTH && NM_AUTH.prefill) NM_AUTH.prefill(); }, 60);
+    }
+  }, true);
+  var done = document.getElementById('ordDone');
+  if (done && window.MutationObserver) {
+    new MutationObserver(function(){
+      if (!done.hidden && window.NM_AUTH && NM_AUTH.saveFromOrder) {
+        var v = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+        NM_AUTH.saveFromOrder(v('fPhone').replace(/\D/g,''), v('fAddr'), v('fPin').replace(/\D/g,''));
+      }
+    }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+  }
 })();
 </script>
 </body>
