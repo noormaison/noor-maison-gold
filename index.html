@@ -1661,20 +1661,308 @@ body{background:#FFFFFF!important}
 </main>
 <div class="endpanel">
 
-<footer class="foot2 foot-aiuc">
-    <div class="fa-top">
-      <div class="fa-brand">
-        <p class="fa-name">NOOR MAISON <span>BY SABA</span></p>
-        <p class="fa-blurb">Korean-imported, anti-tarnish jewellery — necklace sets, earrings, Turkish bracelets, pendants and rings.</p>
-        <p class="fa-addr">22-1-809 NOORKHAN BAZAR, HYDERABAD 500024</p>
-        <p class="fa-copy">&copy; 2026 Noor Maison by Saba — Hyderabad, India</p>
-      </div>
-      <nav class="fa-col"><h4>SHOP</h4><a href="explore">Explore</a><a href="#collection">The Collection</a><a href="#gold-plated">Gold Plated</a><a href="nails">Nails</a></nav>
-      <nav class="fa-col"><h4>HELP</h4><a href="terms">Terms</a><a href="privacy">Privacy</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a></nav>
-      <nav class="fa-col"><h4>CONNECT</h4><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">@noormaison_by_saba</a></nav>
+<!-- AURORA FOOTER — copied from owner's candle project (Desktop/candle,
+     AuroraFooter.tsx + AuroraShaderCanvas.tsx + auroraMath.ts, fetched
+     2026-12-11). Shader + math verbatim; Noor content; height compressed
+     on owner order (min-h 52vh vs 70vh). -->
+<footer class="aurora-foot" aria-label="Site footer">
+  <canvas class="aurora-canvas" aria-hidden="true"></canvas>
+  <div class="af-top">
+    <p class="af-tag">Made to stay gold</p>
+    <a class="af-link af-domain" href="https://noormaisonbysaba.com">NOORMAISONBYSABA.COM</a>
+  </div>
+  <div class="af-bottom">
+    <div class="af-left">
+      <div class="af-word" aria-hidden="true">NOOR</div>
+      <p class="af-copy">&copy; 2026, Noor Maison</p>
     </div>
-    <div class="fa-giant"><span class="fa-word" aria-hidden="true">NOOR MAISON</span></div>
-  </footer>
+    <div class="af-right">
+      <div class="af-org">
+        <svg width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><ellipse cx="14" cy="14" rx="5.5" ry="12.5"/><path d="M1.5 14h25M4 7.5h20M4 20.5h20"/></svg>
+        <div class="af-org-lines"><div>Noor Maison by Saba</div><div>Korean-imported, anti-tarnish</div></div>
+      </div>
+      <div class="af-rule" aria-hidden="true"></div>
+      <nav class="af-nav" aria-label="Footer navigation">
+        <ul class="af-col">
+          <li><a class="af-link" href="explore">Explore</a></li>
+          <li><a class="af-link" href="#collection">The Collection</a></li>
+          <li><a class="af-link" href="nails">Nails</a></li>
+        </ul>
+        <ul class="af-col af-col-r">
+          <li><a class="af-link" href="terms">Terms</a></li>
+          <li><a class="af-link" href="privacy">Privacy Policy</a></li>
+          <li><a class="af-link" href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+<style>
+.aurora-foot{position:relative;display:flex;min-height:52vh;width:100%;flex-direction:column;justify-content:space-between;overflow:hidden;background:#F9F9F9;padding:32px 24px 24px;font-family:'Manrope',system-ui,sans-serif}
+@media(min-width:640px){.aurora-foot{padding:40px 40px 32px}}
+@media(min-width:768px){.aurora-foot{padding-left:48px;padding-right:48px}}
+.aurora-canvas{pointer-events:none;position:absolute;inset:0;height:100%;width:100%;z-index:20}
+.af-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.af-tag{position:relative;z-index:10;font-size:14px;letter-spacing:-.01em;color:#27272A;margin:0}
+@media(min-width:640px){.af-tag{font-size:15px}}
+.af-link{position:relative;z-index:10;display:inline-block;font-size:12px;line-height:1.35;color:#27272A;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(0,0,0,.4);transition:background .2s,color .2s}
+.af-link:hover{position:relative;z-index:30;background:rgba(255,255,255,.9);color:#09090B;text-decoration-color:#000;padding:0 6px;margin:0 -6px;border-radius:2px}
+.af-domain{font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+@media(min-width:640px){.af-domain{font-size:13px}}
+.af-bottom{margin-top:64px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+@media(min-width:768px){.af-bottom{margin-top:80px;flex-direction:row;align-items:flex-end;gap:32px}}
+.af-left{display:flex;flex-direction:column;align-items:flex-start}
+@media(min-width:768px){.af-left{width:54%;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px}}
+.af-word{pointer-events:none;position:relative;z-index:30;user-select:none;font-family:'Fraunces',Georgia,serif;font-size:clamp(5.4rem,22vw,14.5rem);line-height:.78;font-weight:400;letter-spacing:-.03em;color:#fff}
+@media(min-width:768px){.af-word{font-size:clamp(6.8rem,16vw,15.5rem)}}
+.af-copy{position:relative;z-index:10;margin:16px 0 0;flex-shrink:0;font-size:10px;letter-spacing:.01em;color:rgba(82,82,91,.85)}
+@media(min-width:768px){.af-copy{margin-top:0;padding-bottom:4px}}
+.af-right{display:flex;flex-direction:column}
+@media(min-width:768px){.af-right{width:42%;padding-bottom:4px}}
+.af-org{position:relative;z-index:10;display:flex;align-items:center;gap:12px;color:#18181B}
+.af-org-lines{font-family:'Fraunces',Georgia,serif;font-size:15px;line-height:1.12;letter-spacing:-.01em}
+.af-rule{position:relative;z-index:10;margin:16px 0;height:1px;width:100%;background:rgba(0,0,0,.14)}
+@media(min-width:640px){.af-rule{margin:20px 0}}
+.af-nav{display:flex;align-items:flex-start;justify-content:space-between;gap:32px}
+.af-col{margin:0;display:flex;list-style:none;flex-direction:column;align-items:flex-start;gap:6px;padding:0}
+.af-col-r{align-items:flex-end;text-align:right}
+</style>
+<script>
+/* Aurora footer controller — auroraMath.ts + AuroraShaderCanvas.tsx
+   ported verbatim from owner's candle project. */
+(function(){
+  var footer=document.querySelector('.aurora-foot');
+  var canvas=footer&&footer.querySelector('.aurora-canvas');
+  if(!footer||!canvas)return;
+  var reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var pointer={x:0.5,y:0.4,active:false};
+  var scrollVisibility=0.35;
+  function clamp01(v){return v<0?0:v>1?1:v;}
+  function lerp(a,b,f){return a+(b-a)*f;}
+  function dampFactor(lambda,dt){return 1-Math.exp(-lambda*Math.min(dt,0.1));}
+  function updateScrollVisibility(){
+    var rect=footer.getBoundingClientRect();
+    var vh=window.innerHeight;
+    if(vh<=0||rect.height<=0){scrollVisibility=1;return;}
+    var visiblePx=Math.min(rect.bottom,vh)-Math.max(rect.top,0);
+    scrollVisibility=clamp01(visiblePx/Math.min(rect.height*0.78,vh));
+  }
+  updateScrollVisibility();
+  window.addEventListener('scroll',updateScrollVisibility,{passive:true});
+  window.addEventListener('resize',updateScrollVisibility,{passive:true});
+  footer.addEventListener('pointermove',function(e){
+    var rect=footer.getBoundingClientRect();
+    if(rect.width<=0||rect.height<=0)return;
+    pointer={x:clamp01((e.clientX-rect.left)/rect.width),
+             y:clamp01(1-(e.clientY-rect.top)/rect.height),active:true};
+  });
+  footer.addEventListener('pointerleave',function(){pointer.active=false;});
+  var VERT=`
+  attribute vec2 a_position;
+  varying vec2 v_uv;
+  void main() {
+    v_uv = a_position * 0.5 + 0.5;
+    gl_Position = vec4(a_position, 0.0, 1.0);
+  }
+`;
+  var FRAG=`
+  precision highp float;
+
+  varying vec2 v_uv;
+
+  uniform vec2 u_resolution;
+  uniform float u_time;
+  uniform vec2 u_pointer;
+  uniform float u_scroll;
+  uniform float u_reduced;
+
+  // Hash for subtle anti-banding film grain
+  float hash12(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+
+  // Smooth 2D value noise
+  float noise2D(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+
+    float a = hash12(i);
+    float b = hash12(i + vec2(1.0, 0.0));
+    float c = hash12(i + vec2(0.0, 1.0));
+    float d = hash12(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float amp = 0.5;
+    mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+    for (int i = 0; i < 4; i++) {
+      v += amp * noise2D(p);
+      p = rot * p * 2.02 + vec2(17.1, 31.7);
+      amp *= 0.5;
+    }
+    return v;
+  }
+
+  void main() {
+    vec2 uv = v_uv;
+    float aspect = u_resolution.x / max(u_resolution.y, 1.0);
+
+    // Freeze time smoothly in reduced-motion mode to a serene low-tide crest
+    float t = mix(u_time, 4.82, u_reduced);
+
+    // Multi-harmonic organic breathing tide (swells & ebbs like frames 135..489)
+    float tideWave =
+      0.50 +
+      0.34 * sin(t * 0.82 - 0.55) +
+      0.14 * sin(t * 1.38 + 1.15) +
+      0.06 * cos(t * 0.43);
+
+    // Scroll reveal boost so entering the footer triggers an organic surge
+    float scrollFactor = mix(0.24, 1.0, clamp(u_scroll, 0.0, 1.0));
+    float crestHeight = mix(0.04, 0.88, clamp(tideWave, 0.0, 1.0)) * scrollFactor;
+
+    // Subtle secondary swell steered horizontally by pointer + slow drift
+    float autoDriftX = 0.44 + 0.14 * sin(t * 0.44 + 0.3);
+    float domeCenterX = mix(autoDriftX, u_pointer.x, 0.55);
+
+    // Lateral distance from primary aurora dome peak
+    float dx = (uv.x - domeCenterX) * mix(1.0, 1.15, clamp(aspect * 0.4, 0.6, 1.2));
+    float domeBell = exp(-dx * dx * 3.2);
+
+    // Secondary flanking lobe for organic asymmetry
+    float secCenterX = 0.48 - 0.22 * cos(t * 0.37);
+    float dx2 = uv.x - secCenterX;
+    float secBell = exp(-dx2 * dx2 * 5.0) * 0.24;
+
+    // FBM organic edge distortion (attenuated near low tide so links clear cleanly)
+    float organicNoise = fbm(vec2(uv.x * 2.35 + t * 0.14, uv.y * 1.9 - t * 0.11));
+    float ripple = (organicNoise - 0.5) * mix(0.06, 0.20, clamp(tideWave, 0.0, 1.0));
+
+    // Combined surface height at this x coordinate
+    float horizonY = clamp(crestHeight * (0.28 + 0.82 * domeBell + secBell) + ripple, 0.0, 1.12);
+
+    // Depth inside the aurora wave: 0 at outer edge, >0 deeper toward bottom-center
+    float depth = horizonY - uv.y;
+
+    // Tighter outer halo at low tide, expansive warm mist at high tide
+    float mistSpread = mix(0.14, 0.28, clamp(tideWave, 0.0, 1.0));
+    float mistField = smoothstep(-mistSpread, 0.06, depth);
+    float transitionField = smoothstep(-0.02, 0.18, depth);
+    float cobaltField = smoothstep(0.06, 0.32, depth);
+    float deepRoyalField = smoothstep(0.18, 0.48, depth);
+    float obsidianField = smoothstep(0.30, 0.64, depth);
+
+    // Exact observed palette stops:
+    // Warm Alabaster Mist -> Sunlit Peach -> Pale Sage-Sky -> Azure -> Deep Cobalt -> Obsidian
+    vec3 colAlabaster = vec3(0.988, 0.978, 0.972);
+    vec3 colPeach     = vec3(0.988, 0.894, 0.824);
+    vec3 colSage      = vec3(0.788, 0.847, 0.776);
+    vec3 colAzure     = vec3(0.204, 0.431, 0.843);
+    vec3 colCobalt    = vec3(0.043, 0.153, 0.549);
+    vec3 colObsidian  = vec3(0.004, 0.008, 0.032);
+
+    // Subtle warm-peach / pale-sage variation along the halo rim
+    float warmShift = smoothstep(-0.35, 0.45, sin(uv.x * 3.1 + t * 0.31) * 0.45 + (organicNoise - 0.5));
+    vec3 rimTone = mix(colPeach, colSage, clamp(transitionField * 0.82 + warmShift * 0.18, 0.0, 1.0));
+
+    vec3 color = colAlabaster;
+    color = mix(color, rimTone, mistField);
+    color = mix(color, colAzure, cobaltField);
+    color = mix(color, colCobalt, deepRoyalField);
+    color = mix(color, colObsidian, obsidianField);
+
+    // Alpha curve:
+    // Smooth warm mist veil near the crest gently washes underlying metadata,
+    // while away from the wave alpha drops cleanly to 0 revealing #F9F9F9.
+    float alpha = clamp(
+      mistField * 0.84 +
+      cobaltField * 0.14 +
+      obsidianField * 0.02,
+      0.0,
+      0.98
+    );
+
+    // Softly attenuate mist alpha near the top edge unless wave is high
+    float topFade = smoothstep(1.0, 0.82, uv.y) + mistField * 0.35;
+    alpha *= clamp(topFade, 0.0, 1.0);
+
+    // Fine anti-banding film grain
+    float grain = (hash12(gl_FragCoord.xy + fract(t * 13.37) * 100.0) - 0.5) * 0.024;
+    color = clamp(color + grain * mistField, 0.0, 1.0);
+
+    gl_FragColor = vec4(color, alpha);
+  }
+`;
+  var gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true,powerPreference:'high-performance'});
+  var smoothedPointer={x:0.5,y:0.5};
+  var smoothedScroll=scrollVisibility;
+  var rafId=0,lastTime=performance.now(),startTime=lastTime;
+  function resizeCanvas(){
+    var rect=canvas.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=Math.max(1,Math.floor(rect.width*dpr));
+    var h=Math.max(1,Math.floor(rect.height*dpr));
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    if(gl)gl.viewport(0,0,w,h);
+  }
+  if(window.ResizeObserver)new ResizeObserver(resizeCanvas).observe(canvas);
+  resizeCanvas();
+  function compile(type,src){
+    var sh=gl.createShader(type);if(!sh)return null;
+    gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null;}
+    return sh;
+  }
+  if(gl){
+    var vs=compile(gl.VERTEX_SHADER,VERT),fs=compile(gl.FRAGMENT_SHADER,FRAG);
+    if(vs&&fs){
+      var program=gl.createProgram();
+      gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+      if(gl.getProgramParameter(program,gl.LINK_STATUS)){
+        gl.useProgram(program);
+        var buffer=gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+        var posLoc=gl.getAttribLocation(program,'a_position');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc,2,gl.FLOAT,false,0,0);
+        var uRes=gl.getUniformLocation(program,'u_resolution');
+        var uTime=gl.getUniformLocation(program,'u_time');
+        var uPtr=gl.getUniformLocation(program,'u_pointer');
+        var uScroll=gl.getUniformLocation(program,'u_scroll');
+        var uRed=gl.getUniformLocation(program,'u_reduced');
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        var renderFrame=function(now){
+          var dt=(now-lastTime)/1000;lastTime=now;
+          var elapsed=(now-startTime)/1000;
+          var tx=pointer.active?pointer.x:0.5;
+          var ty=pointer.active?pointer.y:0.4;
+          smoothedPointer.x=lerp(smoothedPointer.x,tx,dampFactor(3.4,dt));
+          smoothedPointer.y=lerp(smoothedPointer.y,ty,dampFactor(3.4,dt));
+          smoothedScroll=lerp(smoothedScroll,scrollVisibility,dampFactor(4.5,dt));
+          gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.uniform2f(uRes,canvas.width,canvas.height);
+          gl.uniform1f(uTime,elapsed);
+          gl.uniform2f(uPtr,smoothedPointer.x,smoothedPointer.y);
+          gl.uniform1f(uScroll,smoothedScroll);
+          gl.uniform1f(uRed,reduced?1.0:0.0);
+          gl.drawArrays(gl.TRIANGLES,0,6);
+          if(!reduced)rafId=requestAnimationFrame(renderFrame);
+        };
+        rafId=requestAnimationFrame(renderFrame);
+        return;
+      }
+    }
+  }
+})();
+</script>
 </div>
 
 <script>
@@ -4201,6 +4489,16 @@ body{font-variant-numeric:lining-nums tabular-nums}
 .bd-row b{white-space:nowrap;text-align:right}
 .bd-row span:first-child{min-width:0}
 .bd-row b,.pm-amount,.rc-row b,.rc-total b,.ord-total,.p-price{font-family:'Manrope',system-ui,sans-serif!important}
+</style>
+
+<style>
+/* EMERALD ADAPTATION (owner order 2026-12-11): order buttons + inside
+   parts take the experiment emerald/gold system. */
+.ord-btn,#ordSubmit,.ord-submit,#pdpAddBar,#pdOrder,#pdOrderDesk,#pdpAddDesk,
+.cart-place,.pm-btn,#rcDoneBtn,.acct-btn{background:#0E2A1C!important;color:#F7F1E3!important}
+.ord-btn:hover,#ordSubmit:hover{background:#123322!important}
+#ordSheet .ord-head h3,#ordSheet .bd-row b{color:#0E2A1C}
+#ordSheet input:focus,#ordSheet textarea:focus{border-color:#C9A24B!important;outline-color:#C9A24B}
 </style>
 </body>
 
