@@ -1690,7 +1690,46 @@ html body{padding-bottom:0}
   }
 })();
 </script>
+<style>/* BACK-BEHAVIOUR (2026-12-10): sheets push history; phone back closes them */</style>
+<script>
+/* BACK-BEHAVIOUR (2026-12-10): phone back returns to previous place.
+   - Page-to-page (home/explore/piece) is native history + scroll restore.
+   - Sheets (order, cart, receipt, account, orders list) push a history
+     entry when opened, so back closes the sheet instead of leaving.
+   - No trap: with no sheet open, back behaves normally. */
+(function(){
+  if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+  var SHEETS = ['ordSheet','cartSheet','rcSheet','acctSheet','ordListSheet','lgSheet'];
+  var openStack = [];
+  function isOpen(el){ return el && (el.classList.contains('open') || el.classList.contains('show')); }
+  function sync(){
+    SHEETS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      var idx = openStack.indexOf(id);
+      if (isOpen(el) && idx === -1) {
+        openStack.push(id);
+        try { history.pushState({ nmSheet: id }, '', location.href); } catch(e){}
+      } else if (!isOpen(el) && idx !== -1) {
+        openStack.splice(idx, 1);
+      }
+    });
+  }
+  var mo = new MutationObserver(sync);
+  SHEETS.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+  window.addEventListener('popstate', function(){
+    var id = openStack.pop();
+    if (!id) return; /* nothing open: normal back */
+    var el = document.getElementById(id);
+    if (el) { el.classList.remove('open'); el.classList.remove('show'); document.body.classList.remove('ord-open'); }
+  });
+})();
+</script>
 </body>
+
 
 
 </html><button class="nb-search nb-bagbtn" id="hdBagBtn" aria-label="Your bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.6 10V6.8a3.4 3.4 0 0 1 6.8 0V10"/></svg><span class="bdg" id="hdBagBdg" hidden></span></button>
