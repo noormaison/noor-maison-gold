@@ -777,7 +777,7 @@ function loadAll(){
 function renderCounts(){
   var live = PRODUCTS.filter(function(p){ return p.is_active; }).length;
   var newE = ENQUIRIES.filter(function(e){ return !e.is_done; }).length;
-  var newO = ORDERS.filter(function(o){ return o.status === 'new'; }).length;
+  var newO = ORDERS.filter(function(o){ return o.status === 'new' && o.payment_status === 'paid'; }).length;
   $('c-products').textContent = live;
   $('c-enq').textContent = newE;
   $('c-ord').textContent = newO;
@@ -805,7 +805,7 @@ function renderCounts(){
      sums the amounts recorded on her orders; visitors counts the
      page views the shop has logged since tracking began. */
   var nowD = new Date(), revM = 0, revT = 0;
-  ORDERS.forEach(function(o){ if(o.amount != null){ var a = Number(o.amount) || 0; revT += a; var d = new Date(o.created_at); if(d.getFullYear() === nowD.getFullYear() && d.getMonth() === nowD.getMonth()) revM += a; } });
+  ORDERS.forEach(function(o){ if(o.amount != null && o.payment_status === 'paid'){ var a = Number(o.amount) || 0; revT += a; var d = new Date(o.created_at); if(d.getFullYear() === nowD.getFullYear() && d.getMonth() === nowD.getMonth()) revM += a; } });
   if($('c-rev')) $('c-rev').textContent = '\u20B9' + revM.toLocaleString('en-IN');
   if($('c-rev-sub')) $('c-rev-sub').textContent = 'Total \u20B9' + revT.toLocaleString('en-IN') + ' all time';
   if($('c-vis')) $('c-vis').textContent = VISITS.length;
@@ -1060,8 +1060,14 @@ function ordPhoto(o){
   if (!p && o.product_name) { var nm = unesc(o.product_name); for (i = 0; i < PRODUCTS.length; i++) { if (unesc(PRODUCTS[i].name || '') === nm) { p = PRODUCTS[i]; break; } } }
   return (p && p.photos && p.photos[0]) ? photoSrc(p.photos[0]) : '';
 }
+var SHOW_UNPAID = false;
 function renderOrders(){
-  $('ord-list').innerHTML = ORDERS.length ? ORDERS.map(function(o){
+  var paidOrders = ORDERS.filter(function(o){ return o.payment_status === 'paid'; });
+  var unpaidCount = ORDERS.length - paidOrders.length;
+  var shown = SHOW_UNPAID ? ORDERS : paidOrders;
+  var toggle = unpaidCount ? '<button type="button" id="ord-toggle-unpaid" style="margin:0 0 14px;padding:9px 16px;border-radius:999px;border:1px solid var(--line,#ddd);background:#fff;font:inherit;font-size:14px;cursor:pointer">'
+    + (SHOW_UNPAID ? 'Hide unpaid orders' : 'Show ' + unpaidCount + ' unpaid order' + (unpaidCount === 1 ? '' : 's')) + '</button>' : '';
+  $('ord-list').innerHTML = toggle + (shown.length ? shown.map(function(o){
     var ph = ordPhoto(o);
     var opts = Object.keys(STATUS_WORDS).map(function(s){
       return '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + STATUS_WORDS[s] + '</option>';
@@ -1079,7 +1085,9 @@ function renderOrders(){
       + '<label style="font-weight:500; font-size:14px">Order step: </label>'
       + '<select class="status-sel" data-status="' + esc(o.id) + '">' + opts + '</select>'
       + '</div>';
-  }).join('') : '<div class="empty">No orders yet. When a customer orders from the website, it will come here.</div>';
+  }).join('') : '<div class="empty">No paid orders yet. When a customer pays on the website, the order will come here.</div>');
+  var tg = $('ord-toggle-unpaid');
+  if(tg) tg.addEventListener('click', function(){ SHOW_UNPAID = !SHOW_UNPAID; renderOrders(); });
   $('ord-list').querySelectorAll('[data-status]').forEach(function(sel){
     sel.addEventListener('change', function(){
       sb.from('orders').update({ status: sel.value }).eq('id', sel.getAttribute('data-status'))
