@@ -1470,8 +1470,11 @@ html body{padding-bottom:0}
     var row = document.getElementById('ordTotalRow'); if(!row) return;
     var p = price();
     if(p){ row.hidden = false; var sub = p * qty, del = delCharge(sub);
-      var seg = inr(p) + (qty > 1 ? ' \u00D7 ' + qty : '') + (pinZone && del > 0 ? ' + ' + inr(del) + ' delivery' : '');
-      document.getElementById('ordTotal').textContent = seg + ((qty > 1 || (pinZone && del > 0)) ? ' = ' + inr(sub + del) : '') + (pinZone && del === 0 ? ' \u00B7 FREE delivery' : ''); }
+      document.getElementById('ordTotal').innerHTML =
+        '<div class="bd-row"><span>Item' + (qty > 1 ? ' (' + inr(p) + ' \u00D7 ' + qty + ')' : '') + '</span><b>' + inr(sub) + '</b></div>'
+        + '<div class="bd-row"><span>Delivery charge' + (pinZone ? ' (' + pinZone.name + ')' : '') + '</span>'
+        + (pinZone ? (del > 0 ? '<b>' + inr(del) + '</b>' : '<b class="bd-free">FREE</b>') : '<b>Enter PIN</b>') + '</div>'
+        + '<div class="bd-row bd-total"><span>Total to pay</span><b>' + inr(sub + del) + '</b></div>'; }
     else row.hidden = true;
     showDelInfo();
   }
@@ -2826,6 +2829,17 @@ html body{padding-bottom:0}
   }
 })();
 </script>
+<style>
+/* CHECKOUT PRICE BREAKDOWN (2026-12-10) */
+#ordTotalRow{display:block}
+#ordTotalRow .ord-lab{display:none}
+#ordTotal{display:block;width:100%}
+.bd-row{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:5px 0;color:rgba(58,42,18,.78)}
+.bd-row b{font-weight:700;color:#2E2010}
+.bd-row .bd-free{color:#14532D;font-weight:800}
+.bd-total{border-top:1px dashed rgba(58,42,18,.35);margin-top:6px;padding-top:10px;font-size:18px;color:#0E2A1C;font-weight:700}
+.bd-total b{font-size:21px;font-weight:800;color:#0E2A1C}
+</style>
 </body>
 
 
