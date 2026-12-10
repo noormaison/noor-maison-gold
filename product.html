@@ -1168,7 +1168,6 @@ html body{padding-bottom:0}
           <button type="button" class="ord-place" id="rzpPayBtn">Pay with Razorpay</button>
           <p class="ord-fine" id="rzpNote"></p>
         </div>
-      <p class="ord-fine">Saba will confirm your order herself. Your order is saved under Bag &rarr; Your Orders.</p>
         <button type="button" class="ord-place" id="ordDoneBtn">Done</button>
     </div>
   </div>
@@ -3292,7 +3291,7 @@ document.addEventListener('DOMContentLoaded', function(){
       + '<path class="pm-tick" d="M36 57 L51 72 L78 42"></path></svg>'
       + '<p class="pm-title">' + (paid ? 'Payment received' : 'Order placed') + '</p>'
       + (o.amount ? '<p class="pm-amount">' + inr(o.amount) + '</p>' : '')
-      + '<p class="pm-sub">' + (paid ? 'Payment successful — order confirmed.' : 'Saba will confirm your order herself.') + '</p>'
+      + '<p class="pm-sub">' + (paid ? 'Payment successful — order confirmed.' : '') + '</p>'
       + '<div class="pm-rows">'
       + '<div class="pm-row"><span>Order ID</span><b class="pm-mono">' + esc(o.oid || '') + '</b></div>'
       + '<div class="pm-row"><span>Item</span><b>' + esc(o.name || '') + ' × ' + (o.qty || 1) + '</b></div>'
