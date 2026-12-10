@@ -1572,7 +1572,7 @@ html body{padding-bottom:0}
                   fetch(FNBASE + '/razorpay-verify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON }, body: JSON.stringify({ razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature, receipt: oid }) })
                     .then(function (r) { return r.json(); })
                     .then(function (v) {
-                      if (v.paid) { rzpBtn.hidden = true; rzpNote.textContent = 'Payment successful \u2014 order confirmed.'; }
+                      if (v.paid) { rzpBtn.hidden = true; rzpNote.textContent = 'Payment successful \u2014 order confirmed.'; try { var __all = JSON.parse(localStorage.getItem('nm_orders') || '[]'); var __hit = __all.find(function(x){ return x.oid === oid; }); if (__hit) { __hit.paid = true; __hit.payment_id = resp.razorpay_payment_id; localStorage.setItem('nm_orders', JSON.stringify(__all)); } } catch(e){} }
                       else { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not be verified yet \u2014 please try again.'; }
                     }).catch(function () { rzpBtn.disabled = false; rzpNote.textContent = 'Payment could not be verified yet \u2014 please try again.'; });
                 },
@@ -2638,6 +2638,107 @@ html body{padding-bottom:0}
   window.__openCart = open;
 })();
 </script>
+<style>
+/* ORDER RECEIPT (2026-12-10) — clean printable receipt, brand skin. */
+#rcSheet{position:fixed;inset:0;z-index:130;background:rgba(20,14,4,.55);display:none;align-items:flex-end;justify-content:center}
+#rcSheet.open{display:flex}
+#rcSheet .rc-card{background:#FFFDF6;width:100%;max-width:520px;max-height:92svh;overflow-y:auto;border-radius:24px 24px 0 0;padding:26px 24px calc(22px + env(safe-area-inset-bottom));color:#2E2010}
+#rcSheet .rc-shop{font-family:'Fraunces',serif;font-size:26px;font-weight:600;text-align:center;margin:0}
+#rcSheet .rc-sub{text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#B98A2F;margin:6px 0 0;font-weight:800}
+#rcSheet .rc-addr{text-align:center;font-size:12.5px;color:rgba(58,42,18,.66);margin:10px 0 0;line-height:1.55}
+#rcSheet .rc-rule{border:none;border-top:1px dashed rgba(58,42,18,.3);margin:18px 0}
+#rcSheet .rc-row{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:4px 0}
+#rcSheet .rc-row span:first-child{color:rgba(58,42,18,.62)}
+#rcSheet .rc-row b{font-weight:700;text-align:right}
+#rcSheet .rc-item{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-size:15px}
+#rcSheet .rc-item b{font-family:'Fraunces',serif;font-weight:600}
+#rcSheet .rc-total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding-top:6px}
+#rcSheet .rc-paid{display:inline-block;background:#E7F1E8;color:#14532D;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 12px;border-radius:999px}
+#rcSheet .rc-unpaid{display:inline-block;background:#F3EAD3;color:#7A5A18;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 12px;border-radius:999px}
+#rcSheet .rc-actions{display:flex;gap:10px;margin-top:22px}
+#rcSheet .rc-actions button{flex:1;padding:14px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer}
+#rcSheet .rc-print{border:none;background:#0E2A1C;color:#F7F1E3}
+#rcSheet .rc-close{border:1px solid rgba(58,42,18,.25);background:#fff;color:#2E2010}
+.rc-open-btn{display:inline-block;margin-top:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(58,42,18,.28);background:#fff;font-weight:700;font-size:13px;cursor:pointer;color:#2E2010}
+@media print{
+  body *{visibility:hidden}
+  #rcSheet, #rcSheet *{visibility:visible}
+  #rcSheet{position:absolute;inset:0;background:#fff;display:block}
+  #rcSheet .rc-card{max-height:none;overflow:visible;border-radius:0;box-shadow:none}
+  #rcSheet .rc-actions{display:none}
+}
+</style>
+<div id="rcSheet" role="dialog" aria-modal="true" aria-label="Order receipt">
+  <div class="rc-card" id="rcCard"></div>
+</div>
+<script>
+/* ORDER RECEIPT (2026-12-10) */
+(function(){
+  var sheet = document.getElementById('rcSheet');
+  var card = document.getElementById('rcCard');
+  function inr(n){ return '₹' + Number(n).toLocaleString('en-IN'); }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function findOrder(oid){
+    try { return (JSON.parse(localStorage.getItem('nm_orders')) || []).find(function(o){ return o.oid === oid; }); }
+    catch(e){ return null; }
+  }
+  window.__openReceipt = function(oid){
+    var o = findOrder(oid);
+    if (!o) return;
+    var when = o.when ? new Date(o.when).toLocaleString('en-IN', { day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit' }) : '';
+    var unit = o.sub && o.qty ? Math.round(o.sub / o.qty) : null;
+    card.innerHTML =
+      '<p class="rc-shop">Noor Maison by Saba</p>'
+      + '<p class="rc-sub">Order Receipt</p>'
+      + '<p class="rc-addr">22-1-809 Noorkhan Bazar, Hyderabad 500024<br>+91 86866 90764</p>'
+      + '<hr class="rc-rule">'
+      + '<div class="rc-row"><span>Order ID</span><b>' + esc(o.oid) + '</b></div>'
+      + (when ? '<div class="rc-row"><span>Date</span><b>' + esc(when) + '</b></div>' : '')
+      + '<hr class="rc-rule">'
+      + '<div class="rc-item"><b>' + esc(o.name) + ' × ' + (o.qty || 1) + '</b><span>' + (o.sub ? inr(o.sub) : '') + '</span></div>'
+      + (unit ? '<div class="rc-row"><span>Price per piece</span><span>' + inr(unit) + '</span></div>' : '')
+      + (o.delivery != null ? '<div class="rc-row"><span>Delivery' + (o.zone ? ' (' + esc(o.zone) + ')' : '') + '</span><span>' + (o.delivery > 0 ? inr(o.delivery) : 'FREE') + '</span></div>' : '')
+      + '<div class="rc-total"><span>Total</span><span>' + (o.amount ? inr(o.amount) : '—') + '</span></div>'
+      + '<hr class="rc-rule">'
+      + '<div class="rc-row"><span>Payment</span><span>' + (o.paid ? '<span class="rc-paid">PAID ONLINE</span>' : '<span class="rc-unpaid">NOT PAID ONLINE</span>') + '</span></div>'
+      + (o.payment_id ? '<div class="rc-row"><span>Payment ID</span><b>' + esc(o.payment_id) + '</b></div>' : '')
+      + '<hr class="rc-rule">'
+      + '<div class="rc-row"><span>Customer</span><b>' + esc(o.cname || '') + '</b></div>'
+      + '<div class="rc-row"><span>Phone</span><b>' + esc(o.phone || '') + '</b></div>'
+      + '<div class="rc-row"><span>Delivery address</span><b>' + esc(o.addr || '') + (o.pin ? ' — PIN ' + esc(o.pin) : '') + '</b></div>'
+      + '<div class="rc-actions"><button type="button" class="rc-close">Close</button><button type="button" class="rc-print">Download / Print</button></div>';
+    sheet.classList.add('open');
+    card.querySelector('.rc-close').addEventListener('click', function(){ sheet.classList.remove('open'); });
+    card.querySelector('.rc-print').addEventListener('click', function(){ window.print(); });
+  };
+  sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.classList.remove('open'); });
+  /* Receipt button on the payment-success screen */
+  var done = document.getElementById('ordDone');
+  if (done && !document.getElementById('rcDoneBtn')) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'rcDoneBtn'; b.className = 'rc-open-btn'; b.textContent = 'View receipt';
+    b.addEventListener('click', function(){
+      try { var all = JSON.parse(localStorage.getItem('nm_orders')) || []; if (all.length) window.__openReceipt(all[0].oid); } catch(e){}
+    });
+    done.appendChild(b);
+  }
+  /* Receipt button on each order in Your Orders */
+  var list = document.getElementById('ordList');
+  if (list && window.MutationObserver) {
+    new MutationObserver(function(){
+      var all = []; try { all = JSON.parse(localStorage.getItem('nm_orders')) || []; } catch(e){}
+      list.querySelectorAll('.ord-item').forEach(function(el, i){
+        if (el.querySelector('.rc-open-btn') || !all[i]) return;
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'rc-open-btn'; btn.textContent = 'View receipt';
+        btn.addEventListener('click', function(){ window.__openReceipt(all[i].oid); });
+        el.appendChild(btn);
+      });
+    }).observe(list, { childList: true });
+  }
+})();
+</script>
 </body>
+
 
 </html>
