@@ -3226,7 +3226,97 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 })();
 </script>
+<style>
+/* BIG PAYMENT-SUCCESS MOMENT (2026-12-10) — animated check, verdict title,
+   amount, compact receipt rows, gold shimmer. Reduced-motion safe. */
+#ordDone>h3,#ordDone>.ord-done-id,#ordDone>.ord-done-sum{display:none}
+#payMoment{text-align:center;padding:10px 6px 4px;position:relative;overflow:hidden}
+#payMoment .pm-check{width:112px;height:112px;margin:6px auto 4px;display:block}
+#payMoment .pm-circle{fill:none;stroke:#14532D;stroke-width:3;stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;transform:rotate(-90deg);transform-origin:center}
+#payMoment .pm-tick{fill:none;stroke:#B98A2F;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+#payMoment.go .pm-circle{animation:pmDraw .6s ease-out forwards}
+#payMoment.go .pm-tick{animation:pmDraw .35s .5s ease-out forwards}
+#payMoment.go .pm-pulse{animation:pmPulse .9s .55s ease-out forwards}
+#payMoment .pm-pulse{fill:none;stroke:rgba(201,162,75,.55);stroke-width:2;opacity:0;transform-origin:center}
+@keyframes pmDraw{to{stroke-dashoffset:0}}
+@keyframes pmPulse{0%{opacity:.8;transform:scale(.82)}100%{opacity:0;transform:scale(1.18)}}
+#payMoment .pm-ring{width:84px;height:84px;margin:14px auto 6px;border-radius:50%;border:4px solid rgba(20,83,45,.15);border-top-color:#B98A2F;animation:pmSpin .8s linear infinite}
+@keyframes pmSpin{to{transform:rotate(360deg)}}
+#payMoment .pm-title{font-family:'Fraunces',serif;font-size:31px;font-weight:600;color:#0E2A1C;margin:10px 0 0;line-height:1.15}
+#payMoment .pm-amount{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:#B98A2F;margin:6px 0 0}
+#payMoment .pm-sub{font-size:14px;color:rgba(58,42,18,.66);margin:8px 0 0;line-height:1.55}
+#payMoment .pm-rows{border-top:1px dashed rgba(58,42,18,.3);margin-top:18px;padding-top:12px;text-align:left}
+#payMoment .pm-row{display:flex;justify-content:space-between;gap:16px;font-size:13.5px;padding:4px 0}
+#payMoment .pm-row span:first-child{color:rgba(58,42,18,.6)}
+#payMoment .pm-row b{font-weight:700;color:#2E2010;text-align:right}
+#payMoment .pm-row .pm-mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+#payMoment .pm-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#F5E5BC,#C9A24B);opacity:0;pointer-events:none}
+#payMoment.go .pm-spark{animation:pmSpark 1.1s .55s ease-out forwards}
+@keyframes pmSpark{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  #payMoment .pm-circle,#payMoment .pm-tick{stroke-dashoffset:0;animation:none}
+  #payMoment .pm-pulse,#payMoment .pm-spark{display:none}
+  #payMoment .pm-ring{animation-duration:2s}
+}
+</style>
+<script>
+/* BIG PAYMENT-SUCCESS MOMENT (2026-12-10) */
+(function(){
+  var done = document.getElementById('ordDone');
+  if (!done) return;
+  function inr(n){ return '₹' + Number(n).toLocaleString('en-IN'); }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function latest(){ try { return (JSON.parse(localStorage.getItem('nm_orders')) || [])[0]; } catch(e){ return null; } }
+  var moment = document.createElement('div');
+  moment.id = 'payMoment';
+  done.insertBefore(moment, done.firstChild);
+  var sparks = '';
+  for (var i = 0; i < 14; i++) {
+    var ang = (i / 14) * Math.PI * 2;
+    sparks += '<span class="pm-spark" style="left:50%;top:64px;--dx:' + Math.round(Math.cos(ang) * 92) + 'px;--dy:' + Math.round(Math.sin(ang) * 72) + 'px"></span>';
+  }
+  function render(state){
+    var o = latest() || {};
+    if (state === 'processing') {
+      moment.classList.remove('go');
+      moment.innerHTML = '<div class="pm-ring" role="status" aria-label="Confirming your payment"></div>'
+        + '<p class="pm-title">Confirming your payment…</p>'
+        + '<p class="pm-sub">Please keep this screen open.</p>';
+      return;
+    }
+    var paid = state === 'paid' || o.paid;
+    moment.innerHTML = sparks
+      + '<svg class="pm-check" viewBox="0 0 112 112" aria-hidden="true">'
+      + '<circle class="pm-pulse" cx="56" cy="56" r="50"></circle>'
+      + '<circle class="pm-circle" cx="56" cy="56" r="48"></circle>'
+      + '<path class="pm-tick" d="M36 57 L51 72 L78 42"></path></svg>'
+      + '<p class="pm-title">' + (paid ? 'Payment received' : 'Order placed') + '</p>'
+      + (o.amount ? '<p class="pm-amount">' + inr(o.amount) + '</p>' : '')
+      + '<p class="pm-sub">' + (paid ? 'Payment successful — order confirmed.' : 'Saba will confirm your order herself.') + '</p>'
+      + '<div class="pm-rows">'
+      + '<div class="pm-row"><span>Order ID</span><b class="pm-mono">' + esc(o.oid || '') + '</b></div>'
+      + '<div class="pm-row"><span>Item</span><b>' + esc(o.name || '') + ' × ' + (o.qty || 1) + '</b></div>'
+      + (o.payment_id ? '<div class="pm-row"><span>Payment ID</span><b class="pm-mono">' + esc(o.payment_id) + '</b></div>' : '')
+      + '<div class="pm-row"><span>Delivery to</span><b>' + esc(o.cname || '') + (o.phone ? ' · ' + esc(o.phone) : '') + '</b></div>'
+      + '</div>';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ moment.classList.add('go'); }); });
+  }
+  new MutationObserver(function(){
+    if (!done.hidden) render('placed');
+  }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+  var note = document.getElementById('rzpNote');
+  var payBtn = document.getElementById('rzpPayBtn');
+  if (payBtn) payBtn.addEventListener('click', function(){ render('processing'); });
+  if (note && window.MutationObserver) {
+    new MutationObserver(function(){
+      if (/Payment successful/.test(note.textContent)) render('paid');
+      else if (/could not be verified/.test(note.textContent)) render('placed');
+    }).observe(note, { childList: true, characterData: true, subtree: true });
+  }
+})();
+</script>
 </body>
+
 
 
 
