@@ -3691,6 +3691,27 @@ body{font-variant-numeric:lining-nums tabular-nums}
 #ordSheet .ord-head h3,#ordSheet .bd-row b{color:#0E2A1C}
 #ordSheet input:focus,#ordSheet textarea:focus{border-color:#C9A24B!important;outline-color:#C9A24B}
 </style>
+
+<style>
+/* DARK SMOKED GLASS ORDER PANEL (owner order 2026-12-11, reference:
+   Vikram UI/UX glassmorphism card) — skin only, flow untouched. */
+.ord-sheet .panel{background:linear-gradient(165deg,rgba(28,30,34,.72),rgba(16,18,22,.78) 55%,rgba(10,12,16,.84))!important;
+  backdrop-filter:blur(20px) saturate(1.2)!important;-webkit-backdrop-filter:blur(20px) saturate(1.2)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -18px 28px -12px rgba(0,0,0,.55),0 -18px 50px rgba(0,0,0,.45)!important;
+  color:#F5F2EA!important}
+.ord-sheet .grab{background:rgba(255,255,255,.45)!important}
+.ord-sheet h3,.ord-sheet .ord-head h3,.ord-sheet label,.ord-sheet .bd-row,
+.ord-sheet .bd-row b,.ord-sheet .ord-total,.ord-sheet .ord-del,
+.ord-sheet p,.ord-sheet span{color:#F5F2EA!important}
+.ord-sheet .bd-row span,.ord-sheet small,.ord-sheet .ord-note{color:rgba(245,242,234,.72)!important}
+.ord-sheet .ord-f input,.ord-sheet .ord-f textarea,.ord-sheet input,.ord-sheet textarea{
+  background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.28)!important;
+  color:#FFFFFF!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ord-sheet input::placeholder,.ord-sheet textarea::placeholder{color:rgba(245,242,234,.55)!important}
+.ord-sheet .qty button{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important}
+.ord-sheet .bd-box,.ord-sheet .ord-del{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important}
+</style>
 </body>
 
 
