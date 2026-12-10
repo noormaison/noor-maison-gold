@@ -124,7 +124,7 @@
   /* signed-out strip (Flipkart: text left, one button right) */
   .strip{background:#FFFDF6;border:1px solid rgba(58,42,18,.12);border-radius:18px;padding:16px;margin:16px 0 6px;box-shadow:0 10px 26px rgba(58,42,18,.07);display:flex;align-items:center;gap:14px}
   .strip .strip-txt{flex:1;font-size:13.5px;line-height:1.45;color:#57431f}
-  .gbtn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border:1px solid rgba(58,42,18,.2);border-radius:999px;background:#fff;color:#2e2010;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(58,42,18,.1)}
+  .gbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border:1px solid rgba(58,42,18,.2);border-radius:999px;background:#fff;color:#2e2010;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(58,42,18,.1)}
   .gbtn svg{width:18px;height:18px;flex:0 0 auto}
   /* signed-in profile header */
   .prof-head{display:flex;align-items:center;gap:14px;background:#FFFDF6;border:1px solid rgba(58,42,18,.12);border-radius:18px;padding:18px 16px;margin:16px 0 6px;box-shadow:0 10px 26px rgba(58,42,18,.07)}
@@ -248,7 +248,6 @@
   <div class="m-view">
     <div class="m-out">
       <section class="strip">
-        <p class="strip-txt">Sign in to order faster — your details stay in one place.</p>
         <button type="button" class="gbtn js-google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5a5.6 5.6 0 0 1-2.4 3.2v2.6h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-2.6c-1.1.7-2.5 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.3v2.7A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.8A7.2 7.2 0 0 1 5 12c0-1 .2-1.9.4-2.8V6.5H1.3a12 12 0 0 0 0 11l4.1-2.7z"/><path fill="#EA4335" d="M12 4.3c1.8 0 3 .8 3.7 1.4l3.3-3.2A11.9 11.9 0 0 0 1.3 6.5l4.1 2.7C6.3 6.4 8.9 4.3 12 4.3z"/></svg>Sign in with Google</button>
       </section>
       <section class="grp">
@@ -547,8 +546,7 @@
     if (!box) return;
     if (!USER) {
       if (!DONE && sess()) { box.innerHTML = '<p class="acct-note">Checking your sign-in&hellip;</p>'; return; }
-      box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>'
-        + '<p class="acct-one">Sign in to order faster &mdash; your details stay in one place.</p>';
+      box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>';
       var agEl = document.getElementById('acctGoogle'); if (agEl) agEl.addEventListener('click', signIn);
       return;
     }
