@@ -1117,5 +1117,17 @@ function renderOrders(){
   });
 })();
 </script>
+<style>
+/* LINING TABULAR NUMERALS (2026-12-10, owner defect report): oldstyle
+   serif digits banned from every amount; amounts sit inside the sheet. */
+body{font-variant-numeric:lining-nums tabular-nums}
+.bd-row,.pm-row,.rc-row,.ord-total,.p-price,.price,.cart-price,.ord-amount{font-variant-numeric:lining-nums tabular-nums}
+#ordTotalRow{box-sizing:border-box;padding-right:2px}
+.bd-row{box-sizing:border-box;width:100%}
+.bd-row b{white-space:nowrap;text-align:right}
+.bd-row span:first-child{min-width:0}
+.bd-row b,.pm-amount,.rc-row b,.rc-total b,.ord-total,.p-price{font-family:'Manrope',system-ui,sans-serif!important}
+</style>
 </body>
+
 </html>
