@@ -1203,8 +1203,7 @@ html body{padding-bottom:0}
     if (!box) return;
     if (!USER) {
       if (!DONE && sess()) { box.innerHTML = '<p class="acct-note">Checking your sign-in&hellip;</p>'; return; }
-      box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>'
-        + '<p class="acct-one">Sign in to order faster &mdash; your details stay in one place.</p>';
+      box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>';
       var agEl = document.getElementById('acctGoogle'); if (agEl) agEl.addEventListener('click', signIn);
       return;
     }
