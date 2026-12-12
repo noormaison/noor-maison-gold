@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- perf-v20261212-2 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1195,6 +1196,18 @@ body{background:#FFFFFF!important}
 .rail-btn:hover{background:linear-gradient(180deg,#2b271e,#1a1712);color:#f5f1ea}
 .ord-place:active,.ord-place.ghost:active,.qty button:active,.acct-gbtn:active,.acct-btn:active,.lg-gbtn:active,.pill:active,.big-cta:active,.nb-cta:active,.pill.ghost:active,.view-btn:active,.rail-btn:active,.sm-tag.on:active,.sm-tag:active{translate:0 1px;box-shadow:inset 0 2px 4px #0004}
 </style>
+
+<style>
+/* Perf 2026-12-12 v2: mobile heavy-effect kill (Collection glitch) */
+@media (max-width:900px){
+  .mq-track{will-change:auto}
+  .badge.low::before{animation:none}
+  .band .band-bg{filter:brightness(.5)}
+  .pill.ghost,.sm-overlay,.ord-sheet .scrim,.ord-sheet .panel,.qty button,.ord-f input,.ord-f textarea,.ord-del{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .ord-sheet .panel{background:rgba(255,250,238,.96)}
+  .talk-fab{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1642,7 +1655,7 @@ body{background:#FFFFFF!important}
       clearTimeout(drainTimer);drainTimer=setTimeout(releasePull,160);}
     else if(e.deltaY<0&&rawPull>0){releasePull();}
   },{passive:true});
-  setInterval(function(){scrollVisibility=pullTarget;},16);
+  /* perf: was 16ms interval forever; now updated in renderFrame */
   footer.addEventListener('pointermove',function(e){
     var rect=footer.getBoundingClientRect();
     if(rect.width<=0||rect.height<=0)return;
@@ -1832,7 +1845,10 @@ body{background:#FFFFFF!important}
         var uRed=gl.getUniformLocation(program,'u_reduced');
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        var footerVisible=false; if(window.IntersectionObserver){new IntersectionObserver(function(en){footerVisible=en[0].isIntersecting;},{rootMargin:'200px'}).observe(footer);}else{footerVisible=true;}
         var renderFrame=function(now){
+          scrollVisibility=pullTarget;
+          if(!footerVisible&&pullTarget===0&&smoothedScroll<0.01){lastTime=now;if(!reduced)rafId=requestAnimationFrame(renderFrame);return;}
           var dt=(now-lastTime)/1000;lastTime=now;
           var elapsed=(now-startTime)/1000;
           var tx=pointer.active?pointer.x:0.5;
@@ -4291,6 +4307,10 @@ header{background:#F7F1E3!important;border-bottom:1px solid rgba(201,162,75,.6)!
 .bento .bt,.prod{contain:layout paint}
 }
 </style>
+<script>
+/* Perf 2026-12-12: pause hero videos when offscreen (were decoding forever while scrolling Collection) */
+(function(){var vids=document.querySelectorAll('video');if(!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play&&e.target.play().catch(function(){});}else{e.target.pause&&e.target.pause();}});},{threshold:0.05});vids.forEach(function(v){io.observe(v);});})();
+</script>
 </body>
 
 
