@@ -1,0 +1,83 @@
+<!-- Noor entry offer popup — READABLE SOURCE (2026-12-12).
+     The live index.html ships a MINIFIED copy of this CSS/JS (user asked
+     for the code-minifier pass). Edit here, re-minify, paste into index.html.
+     Cards: Gemini separated-object images in assets/offer-gemini/*.webp
+     (660x880, ~12-19KB each). Images use data-src and load only when the
+     popup opens (current + next card), so first paint pays 0KB for offers.
+     No backdrop blur / shine sweep / sparkles / gift veil — those filter
+     animations were what made the old popup heavy and slow on phones.
+     Shows once per session (sessionStorage nm_offer_seen), auto-advances
+     3.5s, swipe/drag, dots, x / backdrop / Escape close, tap card = Shop. -->
+<style>
+.offer-pop{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:12px}
+.offer-pop.open{display:flex}
+.offer-scrim{position:absolute;inset:0;background:rgba(20,14,6,.5)}
+.offer-card{position:relative;width:min(440px,100%);max-height:92svh;overflow:hidden;background:#faf6ee;border-radius:22px;box-shadow:0 24px 60px rgba(20,14,6,.4);animation:offerIn .3s ease}
+@keyframes offerIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.offer-x{position:absolute;top:10px;right:10px;z-index:7;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.94);color:#111;font-size:21px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.offer-viewport{overflow:hidden;touch-action:pan-y;cursor:grab}
+.offer-track{display:flex;transition:transform .45s ease}
+.offer-track.noanim{transition:none}
+.offer-slide{flex:0 0 100%;display:block}
+.offer-slide img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.offer-dots{position:absolute;left:0;right:0;bottom:10px;z-index:6;display:flex;justify-content:center;gap:7px}
+.offer-dot{width:7px;height:10px;border-radius:99px;border:none;padding:0;background:rgba(0,0,0,.25);cursor:pointer}
+.offer-dot.on{width:22px;background:#111}
+@media (prefers-reduced-motion:reduce){.offer-card{animation:none}.offer-track{transition:none}}
+</style>
+<script>
+(function(){
+  var pop=document.getElementById('offerCards'); if(!pop) return;
+  var FLAG='nm_offer_seen', vp=document.getElementById('offerViewport'),
+      track=document.getElementById('offerTrack'),
+      dots=[].slice.call(pop.querySelectorAll('.offer-dot')), N=dots.length,
+      idx=0, timer=null, dragging=false, snap=false, sx=0, dx=0,
+      reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  track.appendChild(track.children[0].cloneNode(true));
+  function load(i){ var img=track.children[((i%N)+N)%N].querySelector('img');
+    if(img&&img.dataset.src){img.src=img.dataset.src;delete img.dataset.src;} }
+  function paint(){ track.style.transform='translateX('+(-idx*100)+'%)';
+    var r=((idx%N)+N)%N;
+    dots.forEach(function(d,i){d.classList.toggle('on',i===r);});
+    load(r); load(r+1); }
+  function home(){ track.classList.add('noanim'); idx=0; paint();
+    void track.offsetWidth; track.classList.remove('noanim'); }
+  function step(d){ idx+=d; paint();
+    if(idx===N) setTimeout(function(){dragging?snap=true:home();},480);
+    else if(idx<0){ track.classList.add('noanim'); idx=N; paint();
+      void track.offsetWidth; track.classList.remove('noanim'); idx=N-1; paint(); } }
+  function start(){ if(!reduce&&!timer) timer=setInterval(function(){
+    if(!document.hidden&&!dragging) step(1); },3500); }
+  function close(){ clearInterval(timer); timer=null;
+    pop.classList.remove('open'); document.body.style.overflow=''; }
+  function open(){ try{sessionStorage.setItem(FLAG,'1');}catch(e){}
+    pop.classList.add('open'); document.body.style.overflow='hidden';
+    paint(); start(); }
+  pop.querySelectorAll('[data-offer-close]').forEach(function(el){
+    el.addEventListener('click',close); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&pop.classList.contains('open')) close(); });
+  dots.forEach(function(d,i){ d.addEventListener('click',function(){idx=i;paint();}); });
+  vp.addEventListener('pointerdown',function(e){ dragging=true; dx=0; sx=e.clientX;
+    track.classList.add('noanim'); if(e.target.tagName==='IMG') e.preventDefault(); });
+  vp.addEventListener('pointermove',function(e){ if(!dragging) return;
+    dx=e.clientX-sx;
+    track.style.transform='translateX(calc('+(-idx*100)+'% + '+dx+'px))'; });
+  function end(){ if(!dragging) return; dragging=false;
+    track.classList.remove('noanim'); if(snap){snap=false;home();}
+    if(dx<=-50) step(1); else if(dx>=50) step(-1);
+    else if(Math.abs(dx)<8){ close();
+      var t=document.getElementById('collection')||document.querySelector('section');
+      if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth'}); }
+    else paint(); dx=0; }
+  vp.addEventListener('pointerup',end);
+  vp.addEventListener('pointercancel',end);
+  try{ if(sessionStorage.getItem(FLAG)) return; }catch(e){}
+  var loader=document.getElementById('loader');
+  (function wait(){
+    if(!loader||loader.style.display==='none'||document.body.classList.contains('static'))
+      setTimeout(open,400);
+    else setTimeout(wait,120);
+  })();
+})();
+</script>
