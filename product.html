@@ -3715,6 +3715,24 @@ body{font-variant-numeric:lining-nums tabular-nums}
 /* ORD-OPEN PAUSE: stop background animation repaint under sheet */
 body.ord-open *{animation-play-state:paused!important}
 </style>
+
+<style>
+/* NORTHEN EMERALD — MAIN SITE (owner order 2026-12-12). Emerald
+   flood, cream, gold hairlines, serif, no pink. Animation from
+   muz.li patterns, time-based NOT scroll-scrubbed: clip-reveal
+   images, staggered entrance, hover lift. Objects move. */
+body{background:#0B3D2A!important}
+h1,h2{color:#F7F1E3!important}
+.prod{background:#F7F1E3!important;border:1px solid rgba(201,162,75,.55)!important;border-radius:18px!important;overflow:hidden;animation:nmIn .7s cubic-bezier(.22,1,.36,1) both;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.prod:hover{transform:translateY(-6px)}
+.prod .ph img{animation:nmClip 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes nmIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes nmClip{from{clip-path:inset(12% 8% 12% 8% round 18px);transform:scale(1.06)}to{clip-path:inset(0 0 0 0 round 0);transform:none}}
+.ord-btn{background:#0B3D2A!important;color:#F7F1E3!important;border-radius:999px!important}
+.p-now{color:#0B3D2A!important;font-variant-numeric:tabular-nums lining-nums}
+header{background:#072A1D!important;border-bottom:1px solid rgba(201,162,75,.5)!important}
+@media(prefers-reduced-motion:reduce){.prod,.prod .ph img{animation:none}}
+</style>
 </body>
 
 
