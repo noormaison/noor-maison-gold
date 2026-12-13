@@ -1444,7 +1444,7 @@ html body{padding-bottom:0}
 </div>
 <div class="set-sheet ord-sheet" id="ordSheet" role="dialog" aria-modal="true" aria-label="Order">
   <div class="scrim" data-close></div>
-  <div class="panel">
+  <div class="panel"><button type="button" class="ord-x" data-ord-close aria-label="Cancel order">&times;</button>
     <div class="grab" aria-hidden="true"></div>
     <div id="ordForm">
       <div class="ord-head"><img id="ordImg" alt=""><div><h3 id="ordName"></h3><p class="ord-cat" id="ordCat"></p></div></div>
@@ -3748,6 +3748,37 @@ h1,h2,.lp-struct{color:#0B3D2A!important}
 header{background:#F7F1E3!important;border-bottom:1px solid rgba(201,162,75,.6)!important}
 .faq2-q,.faq2-a{color:#0B3D2A!important}
 </style>
+
+<style>
+/* ===== Order sheet scroll + sticky pay + cancel X (2026-12-13) =====
+   Bug: mobile panel had max-height but no overflow, so the form
+   clipped and Place Order was unreachable / sheet could not scroll.
+   Fix: panel is a flex column — form scrolls inside itself,
+   Place Order lives in a fixed footer at the sheet bottom,
+   cancel X sits in the upper corner. */
+#ordSheet .panel{display:flex;flex-direction:column;max-height:92dvh;overflow:hidden}
+#ordSheet .grab{flex:none}
+#ordSheet #ordForm,#ordSheet #ordDone{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;min-height:0;scrollbar-width:thin;padding-bottom:6px}
+#ordSheet .ord-x{position:absolute;top:14px;right:16px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(58,42,18,.18);background:rgba(255,255,255,.94);color:#2e2010;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(46,32,10,.18);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+#ordSheet .ord-x:active{transform:scale(.94)}
+#ordSheet .ord-head{padding-right:52px}
+#ordSheet .ord-foot{flex:none;margin-top:8px;padding:12px 0 calc(4px + env(safe-area-inset-bottom));border-top:1px solid rgba(58,42,18,.10)}
+#ordSheet .ord-foot .ord-place{margin-top:0;width:100%;box-shadow:0 12px 28px rgba(46,32,10,.35)}
+</style>
+<script>
+/* Cancel X, fixed Place Order footer, start at top on open (2026-12-13) */
+(function(){var s=document.getElementById('ordSheet');if(!s)return;
+var panel=s.querySelector('.panel'),form=document.getElementById('ordForm'),
+    place=document.getElementById('ordPlace'),foot=null;
+if(panel&&form&&place){foot=document.createElement('div');foot.className='ord-foot';
+foot.appendChild(place);panel.appendChild(foot);
+var sync=function(){foot.style.display=form.hidden?'none':'block';};
+new MutationObserver(sync).observe(form,{attributes:true,attributeFilter:['hidden']});sync();}
+s.querySelectorAll('[data-ord-close]').forEach(function(b){b.addEventListener('click',function(){s.classList.remove('open');document.body.classList.remove('ord-open');});});
+var was=false;
+new MutationObserver(function(){var o=s.classList.contains('open');
+if(o&&!was&&form)form.scrollTop=0;was=o;}).observe(s,{attributes:true,attributeFilter:['class']});})();
+</script>
 </body>
 
 
